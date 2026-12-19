@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seduh — Design System &amp; Screen Gallery</title>
+  <link rel="stylesheet" href="assets/theme.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/theme.js"></script>
+</head>
+<body class="bg-[#E8DFD3] font-sans text-espresso antialiased">
+  <div class="mx-auto max-w-6xl px-6 py-10">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Interface Design System · v1.0</p>
+        <h1 class="mt-2 font-display text-5xl font-semibold tracking-[-0.02em]">Seduh</h1>
+        <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+          V60 Manual Brew Journal &amp; Recipe Manager. PWA mobile-first, offline-first, tanpa timer — fokus pada panduan pour statis dan pencatatan resep.
+        </p>
+      </div>
+      <span class="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-espresso">
+        <span class="h-2 w-2 rounded-full bg-sage" aria-hidden="true"></span>
+        Warm espresso &amp; cream
+      </span>
+    </header>
+
+    <!-- Design tokens -->
+    <section aria-labelledby="tokens" class="mt-12">
+      <h2 id="tokens" class="font-display text-2xl font-semibold">1. Token Warna</h2>
+      <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+        <div class="rounded-2xl border border-line bg-paper p-3 shadow-card">
+          <div class="h-14 rounded-xl bg-cream ring-1 ring-line"></div>
+          <p class="mt-2 text-xs font-semibold">Cream</p>
+          <p class="text-[11px] text-muted">#FAF6EF · background</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-paper p-3 shadow-card">
+          <div class="h-14 rounded-xl bg-paper ring-1 ring-line"></div>
+          <p class="mt-2 text-xs font-semibold">Paper</p>
+          <p class="text-[11px] text-muted">#FFFDF9 · surface</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-paper p-3 shadow-card">
+          <div class="h-14 rounded-xl bg-sand ring-1 ring-line"></div>
+          <p class="mt-2 text-xs font-semibold">Sand</p>
+          <p class="text-[11px] text-muted">#EFE5D8 · subtle fill</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-paper p-3 shadow-card">
+          <div class="h-14 rounded-xl bg-espresso"></div>
+          <p class="mt-2 text-xs font-semibold">Espresso</p>
+          <p class="text-[11px] text-muted">#2B1B12 · primary ink</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-paper p-3 shadow-card">
+          <div class="h-14 rounded-xl bg-caramel"></div>
+          <p class="mt-2 text-xs font-semibold">Caramel</p>
+          <p class="text-[11px] text-muted">#B46A3C · accent</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-paper p-3 shadow-card">
+          <div class="h-14 rounded-xl bg-muted"></div>
+          <p class="mt-2 text-xs font-semibold">Muted</p>
+          <p class="text-[11px] text-muted">#7B6B5D · secondary text</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-paper p-3 shadow-card">
+          <div class="h-14 rounded-xl bg-sage-soft ring-1 ring-sage/30"></div>
+          <p class="mt-2 text-xs font-semibold">Sage</p>
+          <p class="text-[11px] text-muted">#E7EFE7 / #55785D · siap</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-paper p-3 shadow-card">
+          <div class="h-14 rounded-xl bg-honey-soft ring-1 ring-honey/30"></div>
+          <p class="mt-2 text-xs font-semibold">Honey</p>
+          <p class="text-[11px] text-muted">#F7EEDD / #9A6E22 · warning</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-paper p-3 shadow-card">
+          <div class="h-14 rounded-xl bg-ice-soft ring-1 ring-ice/30"></div>
+          <p class="mt-2 text-xs font-semibold">Ice</p>
+          <p class="text-[11px] text-muted">#E5EEF3 / #3F6F8A · iced</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-paper p-3 shadow-card">
+          <div class="h-14 rounded-xl bg-brick-soft ring-1 ring-brick/30"></div>
+          <p class="mt-2 text-xs font-semibold">Brick</p>
+          <p class="text-[11px] text-muted">#F7E7E3 / #A84435 · habis</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-paper p-3 shadow-card">
+          <div class="h-14 rounded-xl bg-espresso-700"></div>
+          <p class="mt-2 text-xs font-semibold">Espresso 700</p>
+          <p class="text-[11px] text-muted">#3D2A1E · hover</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-paper p-3 shadow-card">
+          <div class="h-14 rounded-xl bg-line"></div>
+          <p class="mt-2 text-xs font-semibold">Line</p>
+          <p class="text-[11px] text-muted">#E3D7C8 · border</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section aria-labelledby="type" class="mt-12">
+      <h2 id="type" class="font-display text-2xl font-semibold">2. Tipografi</h2>
+      <div class="mt-4 grid gap-3 rounded-[24px] border border-line bg-paper p-5 shadow-card sm:grid-cols-2">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Display — Fraunces</p>
+          <p class="mt-1 font-display text-4xl font-semibold tracking-[-0.01em]">Pagi ini seduh apa?</p>
+          <p class="mt-1 text-xs text-muted">Judul layar & angka utama (dose, air, suhu).</p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Sans — Plus Jakarta Sans</p>
+          <p class="mt-2 text-base font-semibold">V60 Gayo Honey</p>
+          <p class="mt-1 text-sm text-muted">Body text, label, tombol, dan metadata.</p>
+          <p class="mt-2 text-[11px] text-muted">Micro label: uppercase, tracking 0.18–0.2em, 10–11px.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Components -->
+    <section aria-labelledby="components" class="mt-12">
+      <h2 id="components" class="font-display text-2xl font-semibold">3. Komponen Inti</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+        <div class="rounded-[24px] border border-line bg-paper p-5 shadow-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Tombol</p>
+          <div class="mt-3 flex flex-col gap-2">
+            <button type="button" class="flex h-12 items-center justify-center rounded-full bg-espresso text-sm font-semibold text-cream">Primary — Mulai panduan</button>
+            <button type="button" class="flex h-12 items-center justify-center rounded-full border border-line bg-paper text-sm font-semibold text-espresso">Secondary — Simpan draf</button>
+            <button type="button" class="flex h-12 items-center justify-center rounded-full bg-sand text-sm font-semibold text-espresso">Ghost — Reset</button>
+          </div>
+          <p class="mt-3 text-[11px] leading-relaxed text-muted">Tinggi minimum 48–52px saat tangan basah. Radius full pill untuk aksi utama.</p>
+        </div>
+
+        <div class="rounded-[24px] border border-line bg-paper p-5 shadow-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Badge status</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="rounded-full bg-sage-soft px-2.5 py-1 text-[11px] font-semibold text-sage">Siap seduh</span>
+            <span class="rounded-full bg-honey-soft px-2.5 py-1 text-[11px] font-semibold text-honey">Hampir habis</span>
+            <span class="rounded-full bg-brick-soft px-2.5 py-1 text-[11px] font-semibold text-brick">Habis</span>
+            <span class="rounded-full bg-ice-soft px-2.5 py-1 text-[11px] font-semibold text-ice">Ice</span>
+            <span class="rounded-full bg-espresso px-2.5 py-1 text-[11px] font-semibold text-cream">Hot</span>
+          </div>
+          <p class="mt-3 text-[11px] leading-relaxed text-muted">Status selalu warna + kata. Warna saja tidak cukup (aksesibilitas).</p>
+        </div>
+
+        <div class="rounded-[24px] border border-line bg-paper p-5 shadow-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Step card / sorotan</p>
+          <div class="mt-3 flex items-center gap-3 rounded-2xl bg-espresso p-4 text-cream">
+            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-cream font-display text-sm font-semibold text-espresso">2</span>
+            <div>
+              <p class="text-sm font-semibold">Pour 1</p>
+              <p class="text-[11px] text-cream/60">Target 120 g · 0:45–1:15</p>
+            </div>
+          </div>
+          <p class="mt-3 text-[11px] leading-relaxed text-muted">Step aktif diperbesar dan kontras tinggi. Label step non-aktif memakai sand.</p>
+        </div>
+
+        <div class="rounded-[24px] border border-line bg-paper p-5 shadow-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Input</p>
+          <div class="mt-3 space-y-2">
+            <label for="demo-input" class="text-xs font-medium text-muted">Nama biji</label>
+            <input id="demo-input" type="text" placeholder="mis. Gayo Honey" class="h-12 w-full rounded-2xl border border-line bg-cream px-4 text-sm focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20" />
+          </div>
+          <p class="mt-3 text-[11px] leading-relaxed text-muted">Radius 16px, border 1px line, focus ring caramel 20%.</p>
+        </div>
+
+        <div class="rounded-[24px] border border-line bg-paper p-5 shadow-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Segmented control</p>
+          <div class="mt-3 flex gap-1 rounded-full border border-line bg-sand/60 p-1" role="tablist">
+            <button role="tab" aria-selected="true" class="h-9 flex-1 rounded-full bg-espresso text-xs font-semibold text-cream">Hot</button>
+            <button role="tab" aria-selected="false" class="h-9 flex-1 rounded-full text-xs font-semibold text-muted">Ice</button>
+            <button role="tab" aria-selected="false" class="h-9 flex-1 rounded-full text-xs font-semibold text-muted">Semua</button>
+          </div>
+        </div>
+
+        <div class="rounded-[24px] border border-line bg-paper p-5 shadow-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Slider</p>
+          <input type="range" min="8" max="40" value="15" aria-label="Contoh slider berat kopi" class="range mt-5" />
+          <div class="mt-2 flex justify-between text-[10px] font-semibold text-muted"><span>8 g</span><span>15 g</span><span>40 g</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screens -->
+    <section aria-labelledby="screens" class="mt-12">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <h2 id="screens" class="font-display text-2xl font-semibold">4. Layar</h2>
+        <p class="text-xs text-muted">Klik kartu untuk membuka HTML terpisah · semua static, Tailwind CDN.</p>
+      </div>
+
+      <div class="mt-4 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <a href="screens/home.html" class="group rounded-[24px] border border-line bg-paper p-4 shadow-card transition hover:-translate-y-0.5 hover:border-caramel/60">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-caramel-700">/</p>
+              <h3 class="mt-0.5 font-display text-lg font-semibold">Beranda</h3>
+            </div>
+            <span class="text-xs text-muted group-hover:text-caramel-700">Buka →</span>
+          </div>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Ringkasan seduhan pagi, stok kopi, 5 log terakhir, status offline.</p>
+          <iframe src="screens/home.html" title="Pratinjau Beranda" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" loading="lazy"></iframe>
+        </a>
+
+        <a href="screens/recipes.html" class="group rounded-[24px] border border-line bg-paper p-4 shadow-card transition hover:-translate-y-0.5 hover:border-caramel/60">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-caramel-700">/recipes</p>
+              <h3 class="mt-0.5 font-display text-lg font-semibold">Resep</h3>
+            </div>
+            <span class="text-xs text-muted group-hover:text-caramel-700">Buka →</span>
+          </div>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Daftar resep, toggle Hot/Ice/Semua, pencarian, kartu featured.</p>
+          <iframe src="screens/recipes.html" title="Pratinjau Resep" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" loading="lazy"></iframe>
+        </a>
+
+        <a href="screens/recipe-detail.html" class="group rounded-[24px] border border-line bg-paper p-4 shadow-card transition hover:-translate-y-0.5 hover:border-caramel/60">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-caramel-700">/recipes/:id</p>
+              <h3 class="mt-0.5 font-display text-lg font-semibold">Detail Resep</h3>
+            </div>
+            <span class="text-xs text-muted group-hover:text-caramel-700">Buka →</span>
+          </div>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Auto-scale, parameter grind, panduan pour 4 step tanpa timer, CTA log.</p>
+          <iframe src="screens/recipe-detail.html" title="Pratinjau Detail Resep" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" loading="lazy"></iframe>
+        </a>
+
+        <a href="screens/recipe-new.html" class="group rounded-[24px] border border-line bg-paper p-4 shadow-card transition hover:-translate-y-0.5 hover:border-caramel/60">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-caramel-700">/recipes/new</p>
+              <h3 class="mt-0.5 font-display text-lg font-semibold">Buat / Edit Resep</h3>
+            </div>
+            <span class="text-xs text-muted group-hover:text-caramel-700">Buka →</span>
+          </div>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Form mode seduh, dosis, dual grind (label + setelan), editor step pour.</p>
+          <iframe src="screens/recipe-new.html" title="Pratinjau Buat Resep" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" loading="lazy"></iframe>
+        </a>
+
+        <a href="screens/beans.html" class="group rounded-[24px] border border-line bg-paper p-4 shadow-card transition hover:-translate-y-0.5 hover:border-caramel/60">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-caramel-700">/beans</p>
+              <h3 class="mt-0.5 font-display text-lg font-semibold">Biji &amp; Grinder</h3>
+            </div>
+            <span class="text-xs text-muted group-hover:text-caramel-700">Buka →</span>
+          </div>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Inventori biji (H+X, sisa gram, status) dan daftar grinder utama.</p>
+          <iframe src="screens/beans.html" title="Pratinjau Biji dan Grinder" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" loading="lazy"></iframe>
+        </a>
+
+        <a href="screens/brew-log.html" class="group rounded-[24px] border border-line bg-paper p-4 shadow-card transition hover:-translate-y-0.5 hover:border-caramel/60">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-caramel-700">POST /api/logs</p>
+              <h3 class="mt-0.5 font-display text-lg font-semibold">Catat Seduhan</h3>
+            </div>
+            <span class="text-xs text-muted group-hover:text-caramel-700">Buka →</span>
+          </div>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Waktu aktual, rating bintang, slider rasa asam↔pahit, catatan &amp; stok berkurang.</p>
+          <iframe src="screens/brew-log.html" title="Pratinjau Catat Seduhan" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" loading="lazy"></iframe>
+        </a>
+      </div>
+    </section>
+
+    <!-- Flow & rules -->
+    <section aria-labelledby="flow" class="mt-12 grid gap-4 md:grid-cols-2">
+      <div class="rounded-[24px] border border-line bg-paper p-5 shadow-card">
+        <h2 id="flow" class="font-display text-xl font-semibold">5. Alur Utama</h2>
+        <ol class="mt-3 space-y-2 text-sm text-muted">
+          <li><span class="font-semibold text-espresso">1.</span> Beranda → pilih rekomendasi pagi atau buka Resep.</li>
+          <li><span class="font-semibold text-espresso">2.</span> Detail resep → sesuaikan dose (auto-scale) → ikuti panduan pour statis dengan timer timbangan sendiri.</li>
+          <li><span class="font-semibold text-espresso">3.</span> Catat hasil → rating, keseimbangan rasa, catatan → stok biji berkurang otomatis.</li>
+          <li><span class="font-semibold text-espresso">4.</span> Inventori → pantau H+X dan sisa gram, kelola grinder.</li>
+        </ol>
+      </div>
+      <div class="rounded-[24px] border border-line bg-paper p-5 shadow-card">
+        <h2 class="font-display text-xl font-semibold">6. Aturan Desain</h2>
+        <ul class="mt-3 space-y-2 text-sm text-muted">
+          <li><span class="font-semibold text-espresso">Tanpa timer:</span> tidak ada kontrol Start/Pause/Reset, beep, atau haptic. Waktu hanya referensi statis.</li>
+          <li><span class="font-semibold text-espresso">Mobile-first:</span> viewport 430px, nav bawah 3 tab, aksi utama sticky di bawah.</li>
+          <li><span class="font-semibold text-espresso">Offline-first:</span> badge “Tersimpan offline”, tidak ada loading spinner penuh layar.</li>
+          <li><span class="font-semibold text-espresso">Kontras tinggi:</span> angka target air berukuran besar (display 20–30px), tombol ≥ 48px.</li>
+          <li><span class="font-semibold text-espresso">Anonymous local-first:</span> tanpa layar login; user ID ULID dibuat di localStorage oleh aplikasi.</li>
+          <li><span class="font-semibold text-espresso">Hot vs Ice:</span> Ice memakai aksen biru (ice) dan menampilkan field es batu.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
