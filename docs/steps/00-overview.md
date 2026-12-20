@@ -58,7 +58,7 @@ Jangan mulai step berikutnya sebelum step aktif selesai & diverifikasi.
 - [x] 01a — Inisiasi Desain Sistem
 - [ ] 01b — Guideline Arsitektur
 - [x] 02 — Database Schema
-- [ ] 03 — Auth Google OAuth
+- [x] 03 — Auth Google OAuth
 - [ ] 04 — Recipe API
 - [ ] 05 — Recipe UI
 - [ ] 06 — Offline PWA

@@ -25,5 +25,5 @@
     "noFallthroughCasesInSwitch": true
   },
   "include": ["./**/*.ts", "../shared/**/*.ts", "../worker-configuration.d.ts"],
-  "exclude": ["../shared/**/*.test.ts"]
+  "exclude": ["../shared/**/*.test.ts", "./**/*.test.ts"]
 }
