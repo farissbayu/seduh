@@ -1,6 +1,7 @@
-import { OpenAPIHono, createRoute, z } from '@hono/zod-openapi'
+import { OpenAPIHono, createRoute } from '@hono/zod-openapi'
 import { swaggerUI } from '@hono/swagger-ui'
 import { APP_NAME } from '@shared'
+import { healthResponseSchema } from '@shared/schemas/health'
 
 const app = new OpenAPIHono()
 
@@ -10,7 +11,7 @@ const health = createRoute({
   responses: {
     200: {
       description: 'OK',
-      content: { 'application/json': { schema: z.object({ ok: z.boolean() }) } },
+      content: { 'application/json': { schema: healthResponseSchema } },
     },
   },
 })

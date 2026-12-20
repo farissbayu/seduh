@@ -9,223 +9,257 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../assets/theme.js"></script>
 </head>
-<body class="bg-[#E8DFD3] font-sans text-espresso antialiased">
-  <div class="relative mx-auto min-h-dvh w-full max-w-[430px] overflow-hidden bg-cream pb-28 shadow-[0_0_60px_rgba(43,27,18,0.12)]">
+<body class="bg-[#E8DFD3] font-sans text-espresso antialiased lg:bg-cream">
+  <div class="mx-auto flex min-h-dvh w-full max-w-[1440px] bg-cream shadow-[0_0_60px_rgba(43,27,18,0.12)] lg:shadow-none">
 
-    <header class="px-5 pt-6">
-      <div class="flex items-center justify-between">
-        <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Inventori</p>
-          <h1 class="mt-1 font-display text-[32px] font-semibold leading-none">Biji & Grinder</h1>
-        </div>
-        <button type="button" aria-label="Tambah biji kopi" class="flex h-11 w-11 items-center justify-center rounded-full bg-espresso text-cream shadow-card transition hover:bg-espresso-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-5 w-5" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-        </button>
+    <!-- Sidebar desktop -->
+    <aside class="hidden w-64 shrink-0 flex-col border-r border-line bg-paper px-5 py-8 lg:flex">
+      <a href="home.html" class="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-espresso">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-espresso text-cream">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M12 3c4.5 0 8 3.6 8 9s-3.5 9-8 9-8-3.6-8-9 3.5-9 8-9Z" /><path d="M8.5 7c2 2 1 4.5 3.5 6.5s1.5 3.5 3.5 4.5" /></svg>
+        </span>
+        Seduh
+      </a>
+
+      <nav aria-label="Navigasi utama desktop" class="mt-10 space-y-1">
+        <a href="home.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-sand/60 hover:text-espresso">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" /></svg>
+          Beranda
+        </a>
+        <a href="recipes.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-sand/60 hover:text-espresso">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z" /><path d="M5 17a2 2 0 0 1 2-2h11" /></svg>
+          Resep
+        </a>
+        <a href="beans.html" aria-current="page" class="flex items-center gap-3 rounded-xl bg-sand px-3 py-2.5 text-sm font-semibold text-espresso">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+          Biji &amp; Grinder
+        </a>
+      </nav>
+
+      <div class="mt-auto rounded-2xl border border-line bg-cream p-4">
+        <p class="flex items-center gap-2 text-xs font-semibold">
+          <span class="h-1.5 w-1.5 rounded-full bg-sage" aria-hidden="true"></span>
+          Siap offline
+        </p>
+        <p class="mt-1.5 text-[11px] leading-relaxed text-muted">Resep tersimpan &amp; panduan pour tetap jalan tanpa koneksi.</p>
       </div>
+    </aside>
 
-      <div class="mt-4 flex gap-1 rounded-full border border-line bg-sand/60 p-1" role="tablist" aria-label="Bagian inventori">
-        <button role="tab" aria-selected="true" class="h-9 flex-1 rounded-full bg-espresso text-xs font-semibold text-cream">Biji Kopi</button>
-        <button role="tab" aria-selected="false" class="h-9 flex-1 rounded-full text-xs font-semibold text-muted transition hover:text-espresso">Grinder</button>
-      </div>
-    </header>
+    <div class="relative min-h-dvh w-full min-w-0 overflow-hidden bg-cream pb-28 lg:pb-12">
 
-    <main class="mt-5 space-y-6 px-5">
+      <div class="mx-auto w-full max-w-[430px] px-5 pt-6 lg:max-w-6xl lg:px-10 lg:pt-10">
 
-      <!-- Ringkasan stok -->
-      <section aria-labelledby="ringkasan" class="grid grid-cols-3 gap-2">
-        <h2 id="ringkasan" class="sr-only">Ringkasan inventori</h2>
-        <div class="rounded-2xl border border-line bg-paper p-3 text-center shadow-card">
-          <p class="font-display text-2xl font-semibold tabular-nums">3</p>
-          <p class="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-muted">Aktif</p>
-        </div>
-        <div class="rounded-2xl border border-line bg-paper p-3 text-center shadow-card">
-          <p class="font-display text-2xl font-semibold tabular-nums">2</p>
-          <p class="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-muted">Siap</p>
-        </div>
-        <div class="rounded-2xl border border-line bg-paper p-3 text-center shadow-card">
-          <p class="font-display text-2xl font-semibold tabular-nums">165<span class="text-sm font-medium text-muted">g</span></p>
-          <p class="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-muted">Total sisa</p>
-        </div>
-      </section>
-
-      <!-- Beans list -->
-      <section aria-labelledby="biji-title" class="space-y-3">
-        <div class="flex items-end justify-between">
-          <h2 id="biji-title" class="font-display text-xl font-semibold">Biji kopi</h2>
-          <select aria-label="Urutkan biji kopi" class="rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] font-semibold text-muted focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20">
-            <option>Terbaru</option>
-            <option>Sisa stok</option>
-            <option>Roast date</option>
-          </select>
-        </div>
-
-        <article class="overflow-hidden rounded-[24px] border border-line bg-paper shadow-card">
-          <div class="flex gap-3.5 p-4">
-            <div class="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-2xl bg-sand" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-caramel">
-                <ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(-28 12 12)" />
-                <path d="M8 7c4 2 4 8 0 10" />
-              </svg>
+        <header>
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Inventori</p>
+              <h1 class="mt-1 font-display text-[32px] font-semibold leading-none lg:text-[40px]">Biji &amp; Grinder</h1>
             </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <h3 class="truncate text-[15px] font-semibold">Gayo Honey</h3>
-                  <p class="mt-0.5 truncate text-xs text-muted">Roastery Kopi Kita · Aceh · Honey</p>
-                </div>
-                <span class="shrink-0 rounded-full bg-sage-soft px-2.5 py-1 text-[10px] font-semibold text-sage">Siap seduh</span>
-              </div>
-              <div class="mt-2.5 flex flex-wrap gap-1.5">
-                <span class="rounded-full bg-sand px-2 py-0.5 text-[10px] font-medium text-espresso">H+7 sejak roast</span>
-                <span class="rounded-full bg-sand px-2 py-0.5 text-[10px] font-medium text-espresso">Floral · Citrus</span>
-              </div>
-            </div>
-          </div>
-          <div class="border-t border-line bg-paper px-4 py-3">
-            <div class="flex items-baseline justify-between text-xs">
-              <span class="font-medium text-muted">Sisa stok</span>
-              <span class="font-semibold tabular-nums">120 <span class="font-normal text-muted">/ 200 g</span></span>
-            </div>
-            <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-sand" role="img" aria-label="Sisa stok 60 persen">
-              <div class="h-full w-[60%] rounded-full bg-caramel"></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="overflow-hidden rounded-[24px] border border-line bg-paper shadow-card">
-          <div class="flex gap-3.5 p-4">
-            <div class="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-2xl bg-sand" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-honey">
-                <ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(-28 12 12)" />
-                <path d="M8 7c4 2 4 8 0 10" />
-              </svg>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <h3 class="truncate text-[15px] font-semibold">Toraja Washed</h3>
-                  <p class="mt-0.5 truncate text-xs text-muted">Roastery Kopi Kita · Sulawesi · Washed</p>
-                </div>
-                <span class="shrink-0 rounded-full bg-honey-soft px-2.5 py-1 text-[10px] font-semibold text-honey">Hampir habis</span>
-              </div>
-              <div class="mt-2.5 flex flex-wrap gap-1.5">
-                <span class="rounded-full bg-sand px-2 py-0.5 text-[10px] font-medium text-espresso">H+21 sejak roast</span>
-                <span class="rounded-full bg-sand px-2 py-0.5 text-[10px] font-medium text-espresso">Cokelat · Rempah</span>
-              </div>
-            </div>
-          </div>
-          <div class="border-t border-line bg-paper px-4 py-3">
-            <div class="flex items-baseline justify-between text-xs">
-              <span class="font-medium text-muted">Sisa stok</span>
-              <span class="font-semibold tabular-nums">45 <span class="font-normal text-muted">/ 100 g</span></span>
-            </div>
-            <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-sand" role="img" aria-label="Sisa stok 45 persen">
-              <div class="h-full w-[45%] rounded-full bg-honey"></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="overflow-hidden rounded-[24px] border border-line bg-paper opacity-70 shadow-card">
-          <div class="flex gap-3.5 p-4">
-            <div class="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-2xl bg-sand" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-muted">
-                <ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(-28 12 12)" />
-                <path d="M8 7c4 2 4 8 0 10" />
-              </svg>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <h3 class="truncate text-[15px] font-semibold">Kerinci Natural</h3>
-                  <p class="mt-0.5 truncate text-xs text-muted">Roastery Kopi Kita · Jambi · Natural</p>
-                </div>
-                <span class="shrink-0 rounded-full bg-brick-soft px-2.5 py-1 text-[10px] font-semibold text-brick">Habis</span>
-              </div>
-              <div class="mt-2.5 flex flex-wrap gap-1.5">
-                <span class="rounded-full bg-sand px-2 py-0.5 text-[10px] font-medium text-espresso">H+32 sejak roast</span>
-                <span class="rounded-full bg-sand px-2 py-0.5 text-[10px] font-medium text-espresso">Jeruk · Cokelat</span>
-              </div>
-            </div>
-          </div>
-          <div class="border-t border-line bg-paper px-4 py-3">
-            <div class="flex items-baseline justify-between text-xs">
-              <span class="font-medium text-muted">Sisa stok</span>
-              <span class="font-semibold tabular-nums">0 <span class="font-normal text-muted">/ 150 g</span></span>
-            </div>
-            <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-sand" role="img" aria-label="Stok habis">
-              <div class="h-full w-0 rounded-full bg-brick"></div>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <!-- Grinders -->
-      <section aria-labelledby="grinder-title">
-        <div class="flex items-end justify-between">
-          <h2 id="grinder-title" class="font-display text-xl font-semibold">Grinder</h2>
-          <button type="button" class="rounded-full text-xs font-semibold text-caramel-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">+ Tambah</button>
-        </div>
-
-        <ul class="mt-3 space-y-2">
-          <li class="flex items-center gap-3 rounded-2xl border border-line bg-paper p-3.5 shadow-card">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-espresso text-cream" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><circle cx="12" cy="12" r="8" /><path d="M12 8v8M8 12h8" /></svg>
-            </span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2">
-                <p class="truncate text-sm font-semibold">Comandante C40</p>
-                <span class="shrink-0 rounded-full bg-caramel/10 px-2 py-0.5 text-[10px] font-semibold text-caramel-700">Utama</span>
-              </div>
-              <p class="mt-0.5 text-[11px] text-muted">Conical burr · satuan klik</p>
-            </div>
-            <button type="button" aria-label="Edit grinder Comandante C40" class="flex h-9 w-9 items-center justify-center rounded-full text-muted transition hover:bg-sand hover:text-espresso focus-visible:outline focus-visible:outline-2 focus-visible:outline-caramel">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4Z" /><path d="m13 6 4 4" /></svg>
+            <button type="button" aria-label="Tambah biji kopi" class="flex h-11 w-11 items-center justify-center rounded-full bg-espresso text-cream shadow-card transition hover:bg-espresso-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel lg:h-12 lg:w-auto lg:gap-2 lg:px-5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-5 w-5" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              <span class="hidden text-sm font-semibold lg:inline">Tambah</span>
             </button>
+          </div>
+
+          <div class="mt-4 flex gap-1 rounded-full border border-line bg-sand/60 p-1 lg:w-80" role="tablist" aria-label="Bagian inventori">
+            <button role="tab" aria-selected="true" class="h-9 flex-1 rounded-full bg-espresso text-xs font-semibold text-cream">Biji Kopi</button>
+            <button role="tab" aria-selected="false" class="h-9 flex-1 rounded-full text-xs font-semibold text-muted transition hover:text-espresso">Grinder</button>
+          </div>
+        </header>
+
+        <main class="mt-5 space-y-6 lg:mt-8 lg:grid lg:grid-cols-3 lg:gap-8 lg:space-y-0">
+
+          <!-- Ringkasan stok -->
+          <section aria-labelledby="ringkasan" class="grid grid-cols-3 gap-2 lg:col-span-3 lg:max-w-xl lg:gap-4">
+            <h2 id="ringkasan" class="sr-only">Ringkasan inventori</h2>
+            <div class="rounded-2xl border border-line bg-paper p-3 text-center shadow-card lg:p-5">
+              <p class="font-display text-2xl font-semibold tabular-nums lg:text-3xl">3</p>
+              <p class="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-muted">Aktif</p>
+            </div>
+            <div class="rounded-2xl border border-line bg-paper p-3 text-center shadow-card lg:p-5">
+              <p class="font-display text-2xl font-semibold tabular-nums lg:text-3xl">2</p>
+              <p class="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-muted">Siap</p>
+            </div>
+            <div class="rounded-2xl border border-line bg-paper p-3 text-center shadow-card lg:p-5">
+              <p class="font-display text-2xl font-semibold tabular-nums lg:text-3xl">165<span class="text-sm font-medium text-muted">g</span></p>
+              <p class="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-muted">Total sisa</p>
+            </div>
+          </section>
+
+          <!-- Beans list -->
+          <section aria-labelledby="biji-title" class="space-y-3 lg:col-span-2">
+            <div class="flex items-end justify-between">
+              <h2 id="biji-title" class="font-display text-xl font-semibold">Biji kopi</h2>
+              <select aria-label="Urutkan biji kopi" class="rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] font-semibold text-muted focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20">
+                <option>Terbaru</option>
+                <option>Sisa stok</option>
+                <option>Roast date</option>
+              </select>
+            </div>
+
+            <div class="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
+              <article class="overflow-hidden rounded-[24px] border border-line bg-paper shadow-card">
+                <div class="flex gap-3.5 p-4">
+                  <div class="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-2xl bg-sand" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-caramel"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(-28 12 12)" /><path d="M8 7c4 2 4 8 0 10" /></svg>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0">
+                        <h3 class="truncate text-[15px] font-semibold">Gayo Honey</h3>
+                        <p class="mt-0.5 truncate text-xs text-muted">Roastery Kopi Kita · Aceh · Honey</p>
+                      </div>
+                      <span class="shrink-0 rounded-full bg-sage-soft px-2.5 py-1 text-[10px] font-semibold text-sage">Siap seduh</span>
+                    </div>
+                    <div class="mt-2.5 flex flex-wrap gap-1.5">
+                      <span class="rounded-full bg-sand px-2 py-0.5 text-[10px] font-medium text-espresso">H+7 sejak roast</span>
+                      <span class="rounded-full bg-sand px-2 py-0.5 text-[10px] font-medium text-espresso">Floral · Citrus</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="border-t border-line bg-paper px-4 py-3">
+                  <div class="flex items-baseline justify-between text-xs">
+                    <span class="font-medium text-muted">Sisa stok</span>
+                    <span class="font-semibold tabular-nums">120 <span class="font-normal text-muted">/ 200 g</span></span>
+                  </div>
+                  <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-sand" role="img" aria-label="Sisa stok 60 persen">
+                    <div class="h-full w-[60%] rounded-full bg-caramel"></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="overflow-hidden rounded-[24px] border border-line bg-paper shadow-card">
+                <div class="flex gap-3.5 p-4">
+                  <div class="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-2xl bg-sand" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-honey"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(-28 12 12)" /><path d="M8 7c4 2 4 8 0 10" /></svg>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0">
+                        <h3 class="truncate text-[15px] font-semibold">Toraja Washed</h3>
+                        <p class="mt-0.5 truncate text-xs text-muted">Roastery Kopi Kita · Sulawesi · Washed</p>
+                      </div>
+                      <span class="shrink-0 rounded-full bg-honey-soft px-2.5 py-1 text-[10px] font-semibold text-honey">Hampir habis</span>
+                    </div>
+                    <div class="mt-2.5 flex flex-wrap gap-1.5">
+                      <span class="rounded-full bg-sand px-2 py-0.5 text-[10px] font-medium text-espresso">H+21 sejak roast</span>
+                      <span class="rounded-full bg-sand px-2 py-0.5 text-[10px] font-medium text-espresso">Cokelat · Rempah</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="border-t border-line bg-paper px-4 py-3">
+                  <div class="flex items-baseline justify-between text-xs">
+                    <span class="font-medium text-muted">Sisa stok</span>
+                    <span class="font-semibold tabular-nums">45 <span class="font-normal text-muted">/ 100 g</span></span>
+                  </div>
+                  <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-sand" role="img" aria-label="Sisa stok 45 persen">
+                    <div class="h-full w-[45%] rounded-full bg-honey"></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="overflow-hidden rounded-[24px] border border-line bg-paper opacity-70 shadow-card">
+                <div class="flex gap-3.5 p-4">
+                  <div class="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-2xl bg-sand" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-muted"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(-28 12 12)" /><path d="M8 7c4 2 4 8 0 10" /></svg>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0">
+                        <h3 class="truncate text-[15px] font-semibold">Kerinci Natural</h3>
+                        <p class="mt-0.5 truncate text-xs text-muted">Roastery Kopi Kita · Jambi · Natural</p>
+                      </div>
+                      <span class="shrink-0 rounded-full bg-brick-soft px-2.5 py-1 text-[10px] font-semibold text-brick">Habis</span>
+                    </div>
+                    <div class="mt-2.5 flex flex-wrap gap-1.5">
+                      <span class="rounded-full bg-sand px-2 py-0.5 text-[10px] font-medium text-espresso">H+32 sejak roast</span>
+                      <span class="rounded-full bg-sand px-2 py-0.5 text-[10px] font-medium text-espresso">Jeruk · Cokelat</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="border-t border-line bg-paper px-4 py-3">
+                  <div class="flex items-baseline justify-between text-xs">
+                    <span class="font-medium text-muted">Sisa stok</span>
+                    <span class="font-semibold tabular-nums">0 <span class="font-normal text-muted">/ 150 g</span></span>
+                  </div>
+                  <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-sand" role="img" aria-label="Stok habis">
+                    <div class="h-full w-0 rounded-full bg-brick"></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Grinders -->
+          <section aria-labelledby="grinder-title" class="lg:col-span-1">
+            <div class="flex items-end justify-between">
+              <h2 id="grinder-title" class="font-display text-xl font-semibold">Grinder</h2>
+              <button type="button" class="rounded-full text-xs font-semibold text-caramel-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">+ Tambah</button>
+            </div>
+
+            <ul class="mt-3 space-y-2 lg:space-y-3">
+              <li class="flex items-center gap-3 rounded-2xl border border-line bg-paper p-3.5 shadow-card lg:p-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-espresso text-cream" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><circle cx="12" cy="12" r="8" /><path d="M12 8v8M8 12h8" /></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2">
+                    <p class="truncate text-sm font-semibold">Comandante C40</p>
+                    <span class="shrink-0 rounded-full bg-caramel/10 px-2 py-0.5 text-[10px] font-semibold text-caramel-700">Utama</span>
+                  </div>
+                  <p class="mt-0.5 text-[11px] text-muted">Conical burr · satuan klik</p>
+                </div>
+                <button type="button" aria-label="Edit grinder Comandante C40" class="flex h-9 w-9 items-center justify-center rounded-full text-muted transition hover:bg-sand hover:text-espresso focus-visible:outline focus-visible:outline-2 focus-visible:outline-caramel">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4Z" /><path d="m13 6 4 4" /></svg>
+                </button>
+              </li>
+              <li class="flex items-center gap-3 rounded-2xl border border-line bg-paper p-3.5 shadow-card lg:p-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sand text-espresso" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><circle cx="12" cy="12" r="8" /><path d="M12 8v8M8 12h8" /></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold">Timemore C2</p>
+                  <p class="mt-0.5 text-[11px] text-muted">Conical burr · satuan klik</p>
+                </div>
+                <button type="button" aria-label="Edit grinder Timemore C2" class="flex h-9 w-9 items-center justify-center rounded-full text-muted transition hover:bg-sand hover:text-espresso focus-visible:outline focus-visible:outline-2 focus-visible:outline-caramel">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4Z" /><path d="m13 6 4 4" /></svg>
+                </button>
+              </li>
+            </ul>
+          </section>
+        </main>
+      </div>
+
+      <!-- Nav bawah mobile -->
+      <nav aria-label="Navigasi utama" class="fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-[430px] border-t border-line/80 bg-cream/90 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-md lg:hidden">
+        <ul class="grid grid-cols-3">
+          <li>
+            <a href="home.html" class="flex flex-col items-center gap-1 rounded-2xl py-2 text-muted transition hover:text-espresso focus-visible:outline focus-visible:outline-2 focus-visible:outline-caramel">
+              <span class="flex h-7 w-12 items-center justify-center rounded-full">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" /></svg>
+              </span>
+              <span class="text-[10px] font-semibold">Beranda</span>
+            </a>
           </li>
-          <li class="flex items-center gap-3 rounded-2xl border border-line bg-paper p-3.5 shadow-card">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sand text-espresso" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><circle cx="12" cy="12" r="8" /><path d="M12 8v8M8 12h8" /></svg>
-            </span>
-            <div class="min-w-0 flex-1">
-              <p class="truncate text-sm font-semibold">Timemore C2</p>
-              <p class="mt-0.5 text-[11px] text-muted">Conical burr · satuan klik</p>
-            </div>
-            <button type="button" aria-label="Edit grinder Timemore C2" class="flex h-9 w-9 items-center justify-center rounded-full text-muted transition hover:bg-sand hover:text-espresso focus-visible:outline focus-visible:outline-2 focus-visible:outline-caramel">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4Z" /><path d="m13 6 4 4" /></svg>
-            </button>
+          <li>
+            <a href="recipes.html" class="flex flex-col items-center gap-1 rounded-2xl py-2 text-muted transition hover:text-espresso focus-visible:outline focus-visible:outline-2 focus-visible:outline-caramel">
+              <span class="flex h-7 w-12 items-center justify-center rounded-full">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z" /><path d="M5 17a2 2 0 0 1 2-2h11" /></svg>
+              </span>
+              <span class="text-[10px] font-semibold">Resep</span>
+            </a>
+          </li>
+          <li>
+            <a href="beans.html" aria-current="page" class="flex flex-col items-center gap-1 rounded-2xl py-2 text-espresso focus-visible:outline focus-visible:outline-2 focus-visible:outline-caramel">
+              <span class="flex h-7 w-12 items-center justify-center rounded-full bg-sand">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+              </span>
+              <span class="text-[10px] font-semibold">Biji</span>
+            </a>
           </li>
         </ul>
-      </section>
-    </main>
-
-    <nav aria-label="Navigasi utama" class="fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-[430px] border-t border-line/80 bg-cream/90 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-md">
-      <ul class="grid grid-cols-3">
-        <li>
-          <a href="home.html" class="flex flex-col items-center gap-1 rounded-2xl py-2 text-muted transition hover:text-espresso focus-visible:outline focus-visible:outline-2 focus-visible:outline-caramel">
-            <span class="flex h-7 w-12 items-center justify-center rounded-full">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" /></svg>
-            </span>
-            <span class="text-[10px] font-semibold">Beranda</span>
-          </a>
-        </li>
-        <li>
-          <a href="recipes.html" class="flex flex-col items-center gap-1 rounded-2xl py-2 text-muted transition hover:text-espresso focus-visible:outline focus-visible:outline-2 focus-visible:outline-caramel">
-            <span class="flex h-7 w-12 items-center justify-center rounded-full">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z" /><path d="M5 17a2 2 0 0 1 2-2h11" /></svg>
-            </span>
-            <span class="text-[10px] font-semibold">Resep</span>
-          </a>
-        </li>
-        <li>
-          <a href="beans.html" aria-current="page" class="flex flex-col items-center gap-1 rounded-2xl py-2 text-espresso focus-visible:outline focus-visible:outline-2 focus-visible:outline-caramel">
-            <span class="flex h-7 w-12 items-center justify-center rounded-full bg-sand">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
-            </span>
-            <span class="text-[10px] font-semibold">Biji</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
+      </nav>
+    </div>
   </div>
 </body>
 </html>

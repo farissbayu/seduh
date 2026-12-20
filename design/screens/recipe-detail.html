@@ -9,154 +9,224 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../assets/theme.js"></script>
 </head>
-<body class="bg-[#E8DFD3] font-sans text-espresso antialiased">
-  <div class="relative mx-auto min-h-dvh w-full max-w-[430px] overflow-hidden bg-cream pb-32 shadow-[0_0_60px_rgba(43,27,18,0.12)]">
+<body class="bg-[#E8DFD3] font-sans text-espresso antialiased lg:bg-cream">
+  <div class="mx-auto flex min-h-dvh w-full max-w-[1440px] bg-cream shadow-[0_0_60px_rgba(43,27,18,0.12)] lg:shadow-none">
 
-    <header class="sticky top-0 z-20 flex items-center justify-between bg-cream/90 px-5 py-4 backdrop-blur-md">
-      <a href="recipes.html" aria-label="Kembali ke daftar resep" class="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-paper text-espresso transition hover:border-caramel/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+    <!-- Sidebar desktop -->
+    <aside class="hidden w-64 shrink-0 flex-col border-r border-line bg-paper px-5 py-8 lg:flex">
+      <a href="home.html" class="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-espresso">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-espresso text-cream">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M12 3c4.5 0 8 3.6 8 9s-3.5 9-8 9-8-3.6-8-9 3.5-9 8-9Z" /><path d="M8.5 7c2 2 1 4.5 3.5 6.5s1.5 3.5 3.5 4.5" /></svg>
+        </span>
+        Seduh
       </a>
-      <span class="text-xs font-semibold text-muted">Detail Resep</span>
-      <button type="button" aria-label="Menu resep" class="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-paper text-espresso transition hover:border-caramel/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">
-        <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
-      </button>
-    </header>
 
-    <main class="px-5">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="rounded-full bg-espresso px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-cream">Hot</span>
-            <span class="rounded-full bg-sage-soft px-2.5 py-1 text-[10px] font-semibold text-sage">Tersimpan offline</span>
+      <nav aria-label="Navigasi utama desktop" class="mt-10 space-y-1">
+        <a href="home.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-sand/60 hover:text-espresso">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" /></svg>
+          Beranda
+        </a>
+        <a href="recipes.html" aria-current="page" class="flex items-center gap-3 rounded-xl bg-sand px-3 py-2.5 text-sm font-semibold text-espresso">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z" /><path d="M5 17a2 2 0 0 1 2-2h11" /></svg>
+          Resep
+        </a>
+        <a href="beans.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-sand/60 hover:text-espresso">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+          Biji &amp; Grinder
+        </a>
+      </nav>
+
+      <div class="mt-auto rounded-2xl border border-line bg-cream p-4">
+        <p class="flex items-center gap-2 text-xs font-semibold">
+          <span class="h-1.5 w-1.5 rounded-full bg-sage" aria-hidden="true"></span>
+          Siap offline
+        </p>
+        <p class="mt-1.5 text-[11px] leading-relaxed text-muted">Resep tersimpan &amp; panduan pour tetap jalan tanpa koneksi.</p>
+      </div>
+    </aside>
+
+    <div class="relative min-h-dvh w-full min-w-0 overflow-hidden bg-cream pb-28 lg:pb-12">
+
+      <!-- Header mobile -->
+      <header class="sticky top-0 z-20 flex items-center justify-between bg-cream/90 px-5 py-4 backdrop-blur-md lg:hidden">
+        <a href="recipes.html" aria-label="Kembali ke daftar resep" class="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-paper text-espresso transition hover:border-caramel/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+        </a>
+        <span class="text-xs font-semibold text-muted">Detail Resep</span>
+        <button type="button" aria-label="Menu resep" class="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-paper text-espresso transition hover:border-caramel/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
+        </button>
+      </header>
+
+      <div class="mx-auto w-full max-w-[430px] px-5 lg:max-w-6xl lg:px-10 lg:pt-10">
+
+        <!-- Breadcrumb desktop -->
+        <nav aria-label="Breadcrumb" class="mb-5 hidden items-center gap-2 text-xs font-medium text-muted lg:flex">
+          <a href="recipes.html" class="hover:text-espresso">Resep</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-espresso">V60 Gayo Honey</span>
+        </nav>
+
+        <main class="lg:grid lg:grid-cols-5 lg:gap-8">
+          <!-- Kolom panduan -->
+          <div class="lg:col-span-3">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="rounded-full bg-espresso px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-cream">Hot</span>
+                  <span class="rounded-full bg-sage-soft px-2.5 py-1 text-[10px] font-semibold text-sage">Tersimpan offline</span>
+                </div>
+                <h1 class="mt-3 font-display text-[30px] font-semibold leading-[1.1] lg:text-[40px]">V60 Gayo Honey</h1>
+                <p class="mt-1 text-sm text-muted">Hario V60 · Comandante C40</p>
+              </div>
+              <div class="hidden items-center gap-2 lg:flex">
+                <button type="button" class="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-paper px-4 text-sm font-medium text-espresso transition hover:border-caramel/60">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></svg>
+                  Duplikat
+                </button>
+                <button type="button" class="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-paper px-4 text-sm font-medium text-espresso transition hover:border-caramel/60">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4Z" /><path d="m13 6 4 4" /></svg>
+                  Edit
+                </button>
+              </div>
+            </div>
+
+            <!-- Steps -->
+            <section aria-labelledby="steps-title" class="mt-5 lg:mt-8">
+              <div class="flex items-end justify-between">
+                <h2 id="steps-title" class="font-display text-xl font-semibold lg:text-2xl">Panduan pour</h2>
+                <button type="button" class="rounded-full text-xs font-semibold text-caramel-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel lg:hidden">Edit step</button>
+              </div>
+
+              <ol class="mt-3 space-y-2.5 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
+                <li class="relative rounded-2xl border border-line bg-paper p-4 shadow-card lg:p-5">
+                  <div class="flex items-start gap-3">
+                    <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-espresso font-display text-xs font-semibold text-cream">1</span>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-baseline justify-between gap-2">
+                        <h3 class="text-sm font-semibold lg:text-base">Blooming</h3>
+                        <span class="shrink-0 text-[11px] font-medium tabular-nums text-muted">0:00 – 0:45</span>
+                      </div>
+                      <p class="mt-1 text-xs leading-relaxed text-muted lg:text-sm">Tuang 45 g air, aduk lembut, tunggu bloom mengembang.</p>
+                      <p class="mt-2 inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-1 text-[11px] font-semibold tabular-nums lg:text-xs">Target 45 g</p>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="relative rounded-2xl border border-line bg-paper p-4 shadow-card lg:p-5">
+                  <div class="flex items-start gap-3">
+                    <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-espresso font-display text-xs font-semibold text-cream">2</span>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-baseline justify-between gap-2">
+                        <h3 class="text-sm font-semibold lg:text-base">Pour 1</h3>
+                        <span class="shrink-0 text-[11px] font-medium tabular-nums text-muted">0:45 – 1:15</span>
+                      </div>
+                      <p class="mt-1 text-xs leading-relaxed text-muted lg:text-sm">Tuang perlahan spiral dari tengah ke luar hingga 120 g.</p>
+                      <p class="mt-2 inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-1 text-[11px] font-semibold tabular-nums lg:text-xs">Target 120 g</p>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="relative rounded-2xl border border-line bg-paper p-4 shadow-card lg:p-5">
+                  <div class="flex items-start gap-3">
+                    <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-espresso font-display text-xs font-semibold text-cream">3</span>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-baseline justify-between gap-2">
+                        <h3 class="text-sm font-semibold lg:text-base">Pour 2</h3>
+                        <span class="shrink-0 text-[11px] font-medium tabular-nums text-muted">1:15 – 1:50</span>
+                      </div>
+                      <p class="mt-1 text-xs leading-relaxed text-muted lg:text-sm">Tuang perlahan ke 180 g, jaga bed tetap rata.</p>
+                      <p class="mt-2 inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-1 text-[11px] font-semibold tabular-nums lg:text-xs">Target 180 g</p>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="relative rounded-2xl border border-line bg-paper p-4 shadow-card lg:p-5">
+                  <div class="flex items-start gap-3">
+                    <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-espresso font-display text-xs font-semibold text-cream">4</span>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-baseline justify-between gap-2">
+                        <h3 class="text-sm font-semibold lg:text-base">Drawdown</h3>
+                        <span class="shrink-0 text-[11px] font-medium tabular-nums text-muted">1:50 – 3:00</span>
+                      </div>
+                      <p class="mt-1 text-xs leading-relaxed text-muted lg:text-sm">Tuang ke 240 g, tunggu air turun hingga coffee bed.</p>
+                      <p class="mt-2 inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-1 text-[11px] font-semibold tabular-nums lg:text-xs">Target 240 g</p>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+            </section>
           </div>
-          <h1 class="mt-3 font-display text-[30px] font-semibold leading-[1.1]">V60 Gayo Honey</h1>
-          <p class="mt-1 text-sm text-muted">Hario V60 · Comandante C40</p>
-        </div>
+
+          <!-- Kolom parameter -->
+          <div class="mt-6 space-y-3 lg:col-span-2 lg:mt-0">
+
+            <!-- Auto-scale -->
+            <section aria-labelledby="scale-title" class="rounded-[24px] border border-line bg-paper p-4 shadow-card lg:p-6">
+              <div class="flex items-center justify-between">
+                <h2 id="scale-title" class="text-xs font-semibold uppercase tracking-wider text-muted">Auto-scale</h2>
+                <div class="flex items-center gap-1.5 rounded-full bg-sand p-1" role="group" aria-label="Preset berat kopi">
+                  <button type="button" class="rounded-full px-3 py-1 text-[11px] font-semibold text-muted transition hover:text-espresso">12g</button>
+                  <button type="button" aria-pressed="true" class="rounded-full bg-espresso px-3 py-1 text-[11px] font-semibold text-cream">15g</button>
+                  <button type="button" class="rounded-full px-3 py-1 text-[11px] font-semibold text-muted transition hover:text-espresso">18g</button>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-baseline justify-between">
+                <label for="dose" class="text-sm font-medium">Berat kopi</label>
+                <div class="flex items-baseline gap-1">
+                  <input id="dose" type="number" min="8" max="40" step="0.5" value="15" inputmode="decimal" aria-label="Berat kopi dalam gram" class="w-20 border-0 bg-transparent p-0 text-right font-display text-3xl font-semibold tabular-nums focus:outline-none lg:text-4xl" />
+                  <span class="text-sm text-muted">g</span>
+                </div>
+              </div>
+              <input type="range" min="8" max="40" step="0.5" value="15" aria-label="Geser berat kopi" class="range mt-3" />
+
+              <dl class="mt-4 grid grid-cols-3 gap-2 border-t border-line pt-4 text-center">
+                <div class="rounded-xl bg-sand/60 py-2.5">
+                  <dt class="text-[10px] font-medium uppercase tracking-wider text-muted">Air</dt>
+                  <dd id="output-water" class="mt-0.5 font-display text-xl font-semibold tabular-nums">240 g</dd>
+                </div>
+                <div class="rounded-xl bg-sand/60 py-2.5">
+                  <dt class="text-[10px] font-medium uppercase tracking-wider text-muted">Rasio</dt>
+                  <dd class="mt-0.5 font-display text-xl font-semibold tabular-nums">1:16</dd>
+                </div>
+                <div class="rounded-xl bg-sand/60 py-2.5">
+                  <dt class="text-[10px] font-medium uppercase tracking-wider text-muted">Suhu</dt>
+                  <dd class="mt-0.5 font-display text-xl font-semibold tabular-nums">92°C</dd>
+                </div>
+              </dl>
+            </section>
+
+            <!-- Parameter residu -->
+            <section aria-label="Parameter resep" class="grid grid-cols-2 gap-3">
+              <div class="rounded-2xl border border-line bg-paper p-3.5 lg:p-5">
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-muted">Grind size</p>
+                <p class="mt-1 text-sm font-semibold">Medium-Fine</p>
+                <p class="mt-0.5 text-xs tabular-nums text-muted">Comandante · 24 klik</p>
+              </div>
+              <div class="rounded-2xl border border-line bg-paper p-3.5 lg:p-5">
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-muted">Total waktu</p>
+                <p class="mt-1 text-sm font-semibold">± 03:00</p>
+                <p class="mt-0.5 text-xs text-muted">1:16 · V60</p>
+              </div>
+            </section>
+
+            <!-- CTA desktop -->
+            <a href="brew-log.html" class="hidden h-14 w-full items-center justify-center gap-2 rounded-full bg-espresso px-5 text-sm font-semibold text-cream shadow-card transition hover:bg-espresso-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel lg:flex">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              Catat hasil seduhan
+            </a>
+          </div>
+        </main>
       </div>
 
-      <!-- Auto-scale -->
-      <section aria-labelledby="scale-title" class="mt-5 rounded-[24px] border border-line bg-paper p-4 shadow-card">
-        <div class="flex items-center justify-between">
-          <h2 id="scale-title" class="text-xs font-semibold uppercase tracking-wider text-muted">Auto-scale</h2>
-          <div class="flex items-center gap-1.5 rounded-full bg-sand p-1" role="group" aria-label="Preset berat kopi">
-            <button type="button" class="rounded-full px-3 py-1 text-[11px] font-semibold text-muted transition hover:text-espresso">12g</button>
-            <button type="button" aria-pressed="true" class="rounded-full bg-espresso px-3 py-1 text-[11px] font-semibold text-cream">15g</button>
-            <button type="button" class="rounded-full px-3 py-1 text-[11px] font-semibold text-muted transition hover:text-espresso">18g</button>
-          </div>
-        </div>
-
-        <div class="mt-4 flex items-baseline justify-between">
-          <label for="dose" class="text-sm font-medium">Berat kopi</label>
-          <div class="flex items-baseline gap-1">
-            <input id="dose" type="number" min="8" max="40" step="0.5" value="15" inputmode="decimal" aria-label="Berat kopi dalam gram" class="w-16 border-0 bg-transparent p-0 text-right font-display text-3xl font-semibold tabular-nums focus:outline-none" />
-            <span class="text-sm text-muted">g</span>
-          </div>
-        </div>
-        <input type="range" min="8" max="40" step="0.5" value="15" aria-label="Geser berat kopi" class="range mt-3" />
-
-        <dl class="mt-4 grid grid-cols-3 gap-2 border-t border-line pt-4 text-center">
-          <div class="rounded-xl bg-sand/60 py-2.5">
-            <dt class="text-[10px] font-medium uppercase tracking-wider text-muted">Air</dt>
-            <dd id="output-water" class="mt-0.5 font-display text-xl font-semibold tabular-nums">240 g</dd>
-          </div>
-          <div class="rounded-xl bg-sand/60 py-2.5">
-            <dt class="text-[10px] font-medium uppercase tracking-wider text-muted">Rasio</dt>
-            <dd class="mt-0.5 font-display text-xl font-semibold tabular-nums">1:16</dd>
-          </div>
-          <div class="rounded-xl bg-sand/60 py-2.5">
-            <dt class="text-[10px] font-medium uppercase tracking-wider text-muted">Suhu</dt>
-            <dd class="mt-0.5 font-display text-xl font-semibold tabular-nums">92°C</dd>
-          </div>
-        </dl>
-      </section>
-
-      <!-- Parameter residu -->
-      <section aria-label="Parameter resep" class="mt-3 grid grid-cols-2 gap-3">
-        <div class="rounded-2xl border border-line bg-paper p-3.5">
-          <p class="text-[10px] font-semibold uppercase tracking-wider text-muted">Grind size</p>
-          <p class="mt-1 text-sm font-semibold">Medium-Fine</p>
-          <p class="mt-0.5 text-xs tabular-nums text-muted">Comandante · 24 klik</p>
-        </div>
-        <div class="rounded-2xl border border-line bg-paper p-3.5">
-          <p class="text-[10px] font-semibold uppercase tracking-wider text-muted">Total waktu</p>
-          <p class="mt-1 text-sm font-semibold">± 03:00</p>
-          <p class="mt-0.5 text-xs text-muted">1:16 · V60</p>
-        </div>
-      </section>
-
-      <!-- Steps -->
-      <section aria-labelledby="steps-title" class="mt-6">
-        <div class="flex items-end justify-between">
-          <h2 id="steps-title" class="font-display text-xl font-semibold">Panduan pour</h2>
-          <button type="button" class="rounded-full text-xs font-semibold text-caramel-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">Edit step</button>
-        </div>
-
-        <ol class="mt-3 space-y-2.5">
-          <li class="relative rounded-2xl border border-line bg-paper p-4 shadow-card">
-            <div class="flex items-start gap-3">
-              <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-espresso font-display text-xs font-semibold text-cream">1</span>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-baseline justify-between gap-2">
-                  <h3 class="text-sm font-semibold">Blooming</h3>
-                  <span class="shrink-0 text-[11px] font-medium tabular-nums text-muted">0:00 – 0:45</span>
-                </div>
-                <p class="mt-1 text-xs leading-relaxed text-muted">Tuang 45 g air, aduk lembut, tunggu bloom mengembang.</p>
-                <p class="mt-2 inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-1 text-[11px] font-semibold tabular-nums">Target 45 g</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="relative rounded-2xl border border-line bg-paper p-4 shadow-card">
-            <div class="flex items-start gap-3">
-              <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-espresso font-display text-xs font-semibold text-cream">2</span>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-baseline justify-between gap-2">
-                  <h3 class="text-sm font-semibold">Pour 1</h3>
-                  <span class="shrink-0 text-[11px] font-medium tabular-nums text-muted">0:45 – 1:15</span>
-                </div>
-                <p class="mt-1 text-xs leading-relaxed text-muted">Tuang perlahan spiral dari tengah ke luar hingga 120 g.</p>
-                <p class="mt-2 inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-1 text-[11px] font-semibold tabular-nums">Target 120 g</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="relative rounded-2xl border border-line bg-paper p-4 shadow-card">
-            <div class="flex items-start gap-3">
-              <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-espresso font-display text-xs font-semibold text-cream">3</span>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-baseline justify-between gap-2">
-                  <h3 class="text-sm font-semibold">Pour 2</h3>
-                  <span class="shrink-0 text-[11px] font-medium tabular-nums text-muted">1:15 – 1:50</span>
-                </div>
-                <p class="mt-1 text-xs leading-relaxed text-muted">Tuang perlahan ke 180 g, jaga bed tetap rata.</p>
-                <p class="mt-2 inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-1 text-[11px] font-semibold tabular-nums">Target 180 g</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="relative rounded-2xl border border-line bg-paper p-4 shadow-card">
-            <div class="flex items-start gap-3">
-              <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-espresso font-display text-xs font-semibold text-cream">4</span>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-baseline justify-between gap-2">
-                  <h3 class="text-sm font-semibold">Drawdown</h3>
-                  <span class="shrink-0 text-[11px] font-medium tabular-nums text-muted">1:50 – 3:00</span>
-                </div>
-                <p class="mt-1 text-xs leading-relaxed text-muted">Tuang ke 240 g, tunggu air turun hingga coffee bed.</p>
-                <p class="mt-2 inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-1 text-[11px] font-semibold tabular-nums">Target 240 g</p>
-              </div>
-            </div>
-          </li>
-        </ol>
-      </section>
-    </main>
-
-    <!-- Sticky action -->
-    <div class="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[430px] border-t border-line/80 bg-cream/95 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md">
-      <a href="brew-log.html" class="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-espresso px-5 text-sm font-semibold text-cream shadow-card transition hover:bg-espresso-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-        Catat hasil seduhan
-      </a>
+      <!-- Sticky action mobile -->
+      <div class="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[430px] border-t border-line/80 bg-cream/95 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md lg:hidden">
+        <a href="brew-log.html" class="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-espresso px-5 text-sm font-semibold text-cream shadow-card transition hover:bg-espresso-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          Catat hasil seduhan
+        </a>
+      </div>
     </div>
   </div>
 </body>

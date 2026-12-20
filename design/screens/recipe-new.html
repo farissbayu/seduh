@@ -9,157 +9,209 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../assets/theme.js"></script>
 </head>
-<body class="bg-[#E8DFD3] font-sans text-espresso antialiased">
-  <div class="relative mx-auto min-h-dvh w-full max-w-[430px] overflow-hidden bg-cream pb-32 shadow-[0_0_60px_rgba(43,27,18,0.12)]">
+<body class="bg-[#E8DFD3] font-sans text-espresso antialiased lg:bg-cream">
+  <div class="mx-auto flex min-h-dvh w-full max-w-[1440px] bg-cream shadow-[0_0_60px_rgba(43,27,18,0.12)] lg:shadow-none">
 
-    <header class="sticky top-0 z-20 flex items-center justify-between bg-cream/90 px-5 py-4 backdrop-blur-md">
-      <a href="recipes.html" aria-label="Batal dan kembali" class="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-paper text-espresso transition hover:border-caramel/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-5 w-5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    <!-- Sidebar desktop -->
+    <aside class="hidden w-64 shrink-0 flex-col border-r border-line bg-paper px-5 py-8 lg:flex">
+      <a href="home.html" class="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-espresso">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-espresso text-cream">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M12 3c4.5 0 8 3.6 8 9s-3.5 9-8 9-8-3.6-8-9 3.5-9 8-9Z" /><path d="M8.5 7c2 2 1 4.5 3.5 6.5s1.5 3.5 3.5 4.5" /></svg>
+        </span>
+        Seduh
       </a>
-      <span class="text-sm font-semibold">Resep Baru</span>
-      <span class="w-10" aria-hidden="true"></span>
-    </header>
 
-    <main class="px-5">
-      <form class="space-y-5" action="#" method="post">
+      <nav aria-label="Navigasi utama desktop" class="mt-10 space-y-1">
+        <a href="home.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-sand/60 hover:text-espresso">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" /></svg>
+          Beranda
+        </a>
+        <a href="recipes.html" aria-current="page" class="flex items-center gap-3 rounded-xl bg-sand px-3 py-2.5 text-sm font-semibold text-espresso">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z" /><path d="M5 17a2 2 0 0 1 2-2h11" /></svg>
+          Resep
+        </a>
+        <a href="beans.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-sand/60 hover:text-espresso">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+          Biji &amp; Grinder
+        </a>
+      </nav>
 
-        <div>
-          <label for="judul" class="text-xs font-semibold uppercase tracking-wider text-muted">Nama resep</label>
-          <input id="judul" type="text" value="V60 Gayo Honey" placeholder="mis. V60 Gayo Honey" class="mt-1.5 h-12 w-full rounded-2xl border border-line bg-paper px-4 text-sm font-medium focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20" />
-        </div>
+      <div class="mt-auto rounded-2xl border border-line bg-cream p-4">
+        <p class="flex items-center gap-2 text-xs font-semibold">
+          <span class="h-1.5 w-1.5 rounded-full bg-sage" aria-hidden="true"></span>
+          Siap offline
+        </p>
+        <p class="mt-1.5 text-[11px] leading-relaxed text-muted">Resep tersimpan &amp; panduan pour tetap jalan tanpa koneksi.</p>
+      </div>
+    </aside>
 
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-muted">Mode seduh</span>
-          <div class="mt-1.5 flex gap-2" role="radiogroup" aria-label="Mode seduh">
-            <button type="button" role="radio" aria-checked="true" class="flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl border border-espresso bg-espresso text-sm font-semibold text-cream">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="h-4 w-4" aria-hidden="true"><path d="M12 3c2.5 2.8 4 5.2 4 8a4 4 0 0 1-8 0c0-1 .5-2.2 1.4-3.6C10 10 11.6 9 12 3Z" /></svg>
-              Hot Brew
-            </button>
-            <button type="button" role="radio" aria-checked="false" class="flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl border border-line bg-paper text-sm font-semibold text-muted transition hover:border-caramel/60 hover:text-espresso">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="h-4 w-4" aria-hidden="true"><path d="M12 3v18M5 7l14 10M19 7 5 17" /></svg>
-              Japanese Iced
-            </button>
+    <div class="relative min-h-dvh w-full min-w-0 overflow-hidden bg-cream pb-32 lg:pb-12">
+
+      <!-- Header mobile -->
+      <header class="sticky top-0 z-20 flex items-center justify-between bg-cream/90 px-5 py-4 backdrop-blur-md lg:hidden">
+        <a href="recipes.html" aria-label="Batal dan kembali" class="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-paper text-espresso transition hover:border-caramel/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-5 w-5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </a>
+        <span class="text-sm font-semibold">Resep Baru</span>
+        <span class="w-10" aria-hidden="true"></span>
+      </header>
+
+      <div class="mx-auto w-full max-w-[430px] px-5 pt-2 lg:max-w-6xl lg:px-10 lg:pt-10">
+
+        <div class="hidden items-end justify-between lg:flex">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Koleksi</p>
+            <h1 class="mt-1 font-display text-[40px] font-semibold leading-none">Resep Baru</h1>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="recipes.html" class="inline-flex h-11 items-center rounded-full border border-line bg-paper px-5 text-sm font-semibold text-espresso transition hover:border-caramel/60">Batal</a>
+            <button type="submit" form="resep-form" class="inline-flex h-11 items-center rounded-full bg-espresso px-5 text-sm font-semibold text-cream transition hover:bg-espresso-700">Simpan resep</button>
           </div>
         </div>
 
-        <!-- Dosis -->
-        <section aria-labelledby="dosis-title" class="rounded-[24px] border border-line bg-paper p-4 shadow-card">
-          <h2 id="dosis-title" class="text-xs font-semibold uppercase tracking-wider text-muted">Dosis & suhu</h2>
-          <div class="mt-3 grid grid-cols-3 gap-2">
-            <div>
-              <label for="dose" class="text-[11px] font-medium text-muted">Kopi (g)</label>
-              <input id="dose" type="number" value="15" inputmode="decimal" class="mt-1 h-11 w-full rounded-xl border border-line bg-cream px-3 text-center font-display text-lg font-semibold tabular-nums focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20" />
-            </div>
-            <div>
-              <label for="air" class="text-[11px] font-medium text-muted">Air (g)</label>
-              <input id="air" type="number" value="240" inputmode="decimal" class="mt-1 h-11 w-full rounded-xl border border-line bg-cream px-3 text-center font-display text-lg font-semibold tabular-nums focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20" />
-            </div>
-            <div>
-              <label for="suhu" class="text-[11px] font-medium text-muted">Suhu (°C)</label>
-              <input id="suhu" type="number" value="92" inputmode="numeric" class="mt-1 h-11 w-full rounded-xl border border-line bg-cream px-3 text-center font-display text-lg font-semibold tabular-nums focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20" />
-            </div>
-          </div>
-          <div class="mt-3 flex items-center justify-between rounded-xl bg-sand/60 px-3 py-2.5 text-xs">
-            <span class="text-muted">Rasio</span>
-            <span class="font-semibold tabular-nums">1 : 16</span>
-          </div>
-        </section>
+        <main class="mt-4 lg:mt-8 lg:grid lg:grid-cols-5 lg:gap-8">
+          <form id="resep-form" class="space-y-5 lg:col-span-2" action="#" method="post">
 
-        <!-- Grind -->
-        <section aria-labelledby="grind-title" class="rounded-[24px] border border-line bg-paper p-4 shadow-card">
-          <h2 id="grind-title" class="text-xs font-semibold uppercase tracking-wider text-muted">Grind size</h2>
-          <div class="mt-3 grid grid-cols-2 gap-2">
             <div>
-              <label for="grind-label" class="text-[11px] font-medium text-muted">Label umum</label>
-              <select id="grind-label" class="mt-1 h-11 w-full appearance-none rounded-xl border border-line bg-cream px-3 text-sm font-medium focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20">
-                <option>Extra Fine</option>
-                <option>Fine</option>
-                <option selected>Medium-Fine</option>
-                <option>Medium</option>
-                <option>Medium-Coarse</option>
-                <option>Coarse</option>
-              </select>
+              <label for="judul" class="text-xs font-semibold uppercase tracking-wider text-muted">Nama resep</label>
+              <input id="judul" type="text" value="V60 Gayo Honey" placeholder="mis. V60 Gayo Honey" class="mt-1.5 h-12 w-full rounded-2xl border border-line bg-paper px-4 text-sm font-medium focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20" />
             </div>
+
             <div>
-              <label for="grind-setting" class="text-[11px] font-medium text-muted">Setelan grinder</label>
-              <input id="grind-setting" type="text" value="24" class="mt-1 h-11 w-full rounded-xl border border-line bg-cream px-3 text-sm font-medium tabular-nums focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20" />
-            </div>
-          </div>
-          <div class="mt-2 flex items-center gap-2">
-            <label for="grinder" class="text-[11px] font-medium text-muted">Grinder</label>
-            <select id="grinder" class="h-8 flex-1 appearance-none rounded-lg border border-line bg-cream px-2 text-xs font-medium focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20">
-              <option>Comandante C40 (klik)</option>
-              <option>Timemore C2 (klik)</option>
-            </select>
-          </div>
-        </section>
-
-        <!-- Pour steps -->
-        <section aria-labelledby="pour-title">
-          <div class="flex items-end justify-between">
-            <h2 id="pour-title" class="font-display text-lg font-semibold">Tahapan pour</h2>
-            <button type="button" class="rounded-full text-xs font-semibold text-caramel-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">+ Tambah step</button>
-          </div>
-
-          <ol class="mt-2.5 space-y-2">
-            <li class="rounded-2xl border border-line bg-paper p-3.5 shadow-card">
-              <div class="flex items-center gap-2">
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-espresso text-[11px] font-semibold text-cream">1</span>
-                <input type="text" value="Blooming" aria-label="Label step 1" class="h-9 min-w-0 flex-1 rounded-lg border border-transparent bg-sand/60 px-2.5 text-sm font-semibold focus:border-caramel focus:bg-paper focus:outline-none" />
-                <button type="button" aria-label="Hapus step 1" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-brick-soft hover:text-brick focus-visible:outline focus-visible:outline-2 focus-visible:outline-caramel">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></svg>
+              <span class="text-xs font-semibold uppercase tracking-wider text-muted">Mode seduh</span>
+              <div class="mt-1.5 flex gap-2" role="radiogroup" aria-label="Mode seduh">
+                <button type="button" role="radio" aria-checked="true" class="flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl border border-espresso bg-espresso text-sm font-semibold text-cream">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="h-4 w-4" aria-hidden="true"><path d="M12 3c2.5 2.8 4 5.2 4 8a4 4 0 0 1-8 0c0-1 .5-2.2 1.4-3.6C10 10 11.6 9 12 3Z" /></svg>
+                  Hot Brew
+                </button>
+                <button type="button" role="radio" aria-checked="false" class="flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl border border-line bg-paper text-sm font-semibold text-muted transition hover:border-caramel/60 hover:text-espresso">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="h-4 w-4" aria-hidden="true"><path d="M12 3v18M5 7l14 10M19 7 5 17" /></svg>
+                  Japanese Iced
                 </button>
               </div>
-              <div class="mt-2 grid grid-cols-3 gap-2">
-                <div>
-                  <label class="text-[10px] font-medium text-muted">Mulai (dtk)</label>
-                  <input type="number" value="0" class="mt-0.5 h-9 w-full rounded-lg border border-line bg-cream px-2 text-center text-xs tabular-nums focus:border-caramel focus:outline-none" />
-                </div>
-                <div>
-                  <label class="text-[10px] font-medium text-muted">Selesai (dtk)</label>
-                  <input type="number" value="45" class="mt-0.5 h-9 w-full rounded-lg border border-line bg-cream px-2 text-center text-xs tabular-nums focus:border-caramel focus:outline-none" />
-                </div>
-                <div>
-                  <label class="text-[10px] font-medium text-muted">Target air (g)</label>
-                  <input type="number" value="45" class="mt-0.5 h-9 w-full rounded-lg border border-line bg-cream px-2 text-center text-xs tabular-nums focus:border-caramel focus:outline-none" />
-                </div>
-              </div>
-              <input type="text" value="Tuang 45 g air, aduk lembut." aria-label="Catatan step 1" class="mt-2 h-9 w-full rounded-lg border border-line bg-cream px-2.5 text-xs focus:border-caramel focus:outline-none" />
-            </li>
+            </div>
 
-            <li class="rounded-2xl border border-line bg-paper p-3.5 shadow-card">
-              <div class="flex items-center gap-2">
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-espresso text-[11px] font-semibold text-cream">2</span>
-                <input type="text" value="Pour 1" aria-label="Label step 2" class="h-9 min-w-0 flex-1 rounded-lg border border-transparent bg-sand/60 px-2.5 text-sm font-semibold focus:border-caramel focus:bg-paper focus:outline-none" />
-                <button type="button" aria-label="Hapus step 2" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-brick-soft hover:text-brick focus-visible:outline focus-visible:outline-2 focus-visible:outline-caramel">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></svg>
-                </button>
-              </div>
-              <div class="mt-2 grid grid-cols-3 gap-2">
+            <!-- Dosis -->
+            <section aria-labelledby="dosis-title" class="rounded-[24px] border border-line bg-paper p-4 shadow-card lg:p-5">
+              <h2 id="dosis-title" class="text-xs font-semibold uppercase tracking-wider text-muted">Dosis &amp; suhu</h2>
+              <div class="mt-3 grid grid-cols-3 gap-2">
                 <div>
-                  <label class="text-[10px] font-medium text-muted">Mulai (dtk)</label>
-                  <input type="number" value="45" class="mt-0.5 h-9 w-full rounded-lg border border-line bg-cream px-2 text-center text-xs tabular-nums focus:border-caramel focus:outline-none" />
+                  <label for="dose" class="text-[11px] font-medium text-muted">Kopi (g)</label>
+                  <input id="dose" type="number" value="15" inputmode="decimal" class="mt-1 h-11 w-full rounded-xl border border-line bg-cream px-3 text-center font-display text-lg font-semibold tabular-nums focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20" />
                 </div>
                 <div>
-                  <label class="text-[10px] font-medium text-muted">Selesai (dtk)</label>
-                  <input type="number" value="75" class="mt-0.5 h-9 w-full rounded-lg border border-line bg-cream px-2 text-center text-xs tabular-nums focus:border-caramel focus:outline-none" />
+                  <label for="air" class="text-[11px] font-medium text-muted">Air (g)</label>
+                  <input id="air" type="number" value="240" inputmode="decimal" class="mt-1 h-11 w-full rounded-xl border border-line bg-cream px-3 text-center font-display text-lg font-semibold tabular-nums focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20" />
                 </div>
                 <div>
-                  <label class="text-[10px] font-medium text-muted">Target air (g)</label>
-                  <input type="number" value="120" class="mt-0.5 h-9 w-full rounded-lg border border-line bg-cream px-2 text-center text-xs tabular-nums focus:border-caramel focus:outline-none" />
+                  <label for="suhu" class="text-[11px] font-medium text-muted">Suhu (°C)</label>
+                  <input id="suhu" type="number" value="92" inputmode="numeric" class="mt-1 h-11 w-full rounded-xl border border-line bg-cream px-3 text-center font-display text-lg font-semibold tabular-nums focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20" />
                 </div>
               </div>
-              <input type="text" value="Tuang spiraling hingga 120 g." aria-label="Catatan step 2" class="mt-2 h-9 w-full rounded-lg border border-line bg-cream px-2.5 text-xs focus:border-caramel focus:outline-none" />
-            </li>
-          </ol>
-        </section>
-      </form>
-    </main>
+              <div class="mt-3 flex items-center justify-between rounded-xl bg-sand/60 px-3 py-2.5 text-xs">
+                <span class="text-muted">Rasio</span>
+                <span class="font-semibold tabular-nums">1 : 16</span>
+              </div>
+            </section>
 
-    <div class="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[430px] border-t border-line/80 bg-cream/95 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md">
-      <button type="submit" class="flex h-14 w-full items-center justify-center rounded-full bg-espresso px-5 text-sm font-semibold text-cream shadow-card transition hover:bg-espresso-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">
-        Simpan resep
-      </button>
+            <!-- Grind -->
+            <section aria-labelledby="grind-title" class="rounded-[24px] border border-line bg-paper p-4 shadow-card lg:p-5">
+              <h2 id="grind-title" class="text-xs font-semibold uppercase tracking-wider text-muted">Grind size</h2>
+              <div class="mt-3 grid grid-cols-2 gap-2">
+                <div>
+                  <label for="grind-label" class="text-[11px] font-medium text-muted">Label umum</label>
+                  <select id="grind-label" class="mt-1 h-11 w-full appearance-none rounded-xl border border-line bg-cream px-3 text-sm font-medium focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20">
+                    <option>Extra Fine</option>
+                    <option>Fine</option>
+                    <option selected>Medium-Fine</option>
+                    <option>Medium</option>
+                    <option>Medium-Coarse</option>
+                    <option>Coarse</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="grind-setting" class="text-[11px] font-medium text-muted">Setelan grinder</label>
+                  <input id="grind-setting" type="text" value="24" class="mt-1 h-11 w-full rounded-xl border border-line bg-cream px-3 text-sm font-medium tabular-nums focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20" />
+                </div>
+              </div>
+              <div class="mt-2 flex items-center gap-2">
+                <label for="grinder" class="text-[11px] font-medium text-muted">Grinder</label>
+                <select id="grinder" class="h-8 flex-1 appearance-none rounded-lg border border-line bg-cream px-2 text-xs font-medium focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20">
+                  <option>Comandante C40 (klik)</option>
+                  <option>Timemore C2 (klik)</option>
+                </select>
+              </div>
+            </section>
+          </form>
+
+          <!-- Pour steps -->
+          <section aria-labelledby="pour-title" class="mt-6 lg:col-span-3 lg:mt-0">
+            <div class="flex items-end justify-between">
+              <h2 id="pour-title" class="font-display text-lg font-semibold lg:text-2xl">Tahapan pour</h2>
+              <button type="button" class="rounded-full text-xs font-semibold text-caramel-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">+ Tambah step</button>
+            </div>
+
+            <ol class="mt-2.5 space-y-2 lg:mt-4 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
+              <li class="rounded-2xl border border-line bg-paper p-3.5 shadow-card lg:p-4">
+                <div class="flex items-center gap-2">
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-espresso text-[11px] font-semibold text-cream">1</span>
+                  <input type="text" value="Blooming" aria-label="Label step 1" class="h-9 min-w-0 flex-1 rounded-lg border border-transparent bg-sand/60 px-2.5 text-sm font-semibold focus:border-caramel focus:bg-paper focus:outline-none" />
+                  <button type="button" aria-label="Hapus step 1" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-brick-soft hover:text-brick focus-visible:outline focus-visible:outline-2 focus-visible:outline-caramel">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></svg>
+                  </button>
+                </div>
+                <div class="mt-2 grid grid-cols-3 gap-2">
+                  <div>
+                    <label class="text-[10px] font-medium text-muted">Mulai (dtk)</label>
+                    <input type="number" value="0" class="mt-0.5 h-9 w-full rounded-lg border border-line bg-cream px-2 text-center text-xs tabular-nums focus:border-caramel focus:outline-none" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] font-medium text-muted">Selesai (dtk)</label>
+                    <input type="number" value="45" class="mt-0.5 h-9 w-full rounded-lg border border-line bg-cream px-2 text-center text-xs tabular-nums focus:border-caramel focus:outline-none" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] font-medium text-muted">Target air (g)</label>
+                    <input type="number" value="45" class="mt-0.5 h-9 w-full rounded-lg border border-line bg-cream px-2 text-center text-xs tabular-nums focus:border-caramel focus:outline-none" />
+                  </div>
+                </div>
+                <input type="text" value="Tuang 45 g air, aduk lembut." aria-label="Catatan step 1" class="mt-2 h-9 w-full rounded-lg border border-line bg-cream px-2.5 text-xs focus:border-caramel focus:outline-none" />
+              </li>
+
+              <li class="rounded-2xl border border-line bg-paper p-3.5 shadow-card lg:p-4">
+                <div class="flex items-center gap-2">
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-espresso text-[11px] font-semibold text-cream">2</span>
+                  <input type="text" value="Pour 1" aria-label="Label step 2" class="h-9 min-w-0 flex-1 rounded-lg border border-transparent bg-sand/60 px-2.5 text-sm font-semibold focus:border-caramel focus:bg-paper focus:outline-none" />
+                  <button type="button" aria-label="Hapus step 2" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-brick-soft hover:text-brick focus-visible:outline focus-visible:outline-2 focus-visible:outline-caramel">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></svg>
+                  </button>
+                </div>
+                <div class="mt-2 grid grid-cols-3 gap-2">
+                  <div>
+                    <label class="text-[10px] font-medium text-muted">Mulai (dtk)</label>
+                    <input type="number" value="45" class="mt-0.5 h-9 w-full rounded-lg border border-line bg-cream px-2 text-center text-xs tabular-nums focus:border-caramel focus:outline-none" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] font-medium text-muted">Selesai (dtk)</label>
+                    <input type="number" value="75" class="mt-0.5 h-9 w-full rounded-lg border border-line bg-cream px-2 text-center text-xs tabular-nums focus:border-caramel focus:outline-none" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] font-medium text-muted">Target air (g)</label>
+                    <input type="number" value="120" class="mt-0.5 h-9 w-full rounded-lg border border-line bg-cream px-2 text-center text-xs tabular-nums focus:border-caramel focus:outline-none" />
+                  </div>
+                </div>
+                <input type="text" value="Tuang spiraling hingga 120 g." aria-label="Catatan step 2" class="mt-2 h-9 w-full rounded-lg border border-line bg-cream px-2.5 text-xs focus:border-caramel focus:outline-none" />
+              </li>
+            </ol>
+          </section>
+        </main>
+      </div>
+
+      <!-- Sticky action mobile -->
+      <div class="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[430px] border-t border-line/80 bg-cream/95 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md lg:hidden">
+        <button type="submit" form="resep-form" class="flex h-14 w-full items-center justify-center rounded-full bg-espresso px-5 text-sm font-semibold text-cream shadow-card transition hover:bg-espresso-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">
+          Simpan resep
+        </button>
+      </div>
     </div>
   </div>
 </body>

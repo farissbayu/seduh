@@ -9,96 +9,153 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../assets/theme.js"></script>
 </head>
-<body class="bg-[#E8DFD3] font-sans text-espresso antialiased">
-  <div class="relative mx-auto min-h-dvh w-full max-w-[430px] overflow-hidden bg-cream pb-32 shadow-[0_0_60px_rgba(43,27,18,0.12)]">
+<body class="bg-[#E8DFD3] font-sans text-espresso antialiased lg:bg-cream">
+  <div class="mx-auto flex min-h-dvh w-full max-w-[1440px] bg-cream shadow-[0_0_60px_rgba(43,27,18,0.12)] lg:shadow-none">
 
-    <header class="sticky top-0 z-20 flex items-center justify-between bg-cream/90 px-5 py-4 backdrop-blur-md">
-      <a href="recipe-detail.html" aria-label="Tutup dan kembali" class="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-paper text-espresso transition hover:border-caramel/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-5 w-5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    <!-- Sidebar desktop -->
+    <aside class="hidden w-64 shrink-0 flex-col border-r border-line bg-paper px-5 py-8 lg:flex">
+      <a href="home.html" class="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-espresso">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-espresso text-cream">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M12 3c4.5 0 8 3.6 8 9s-3.5 9-8 9-8-3.6-8-9 3.5-9 8-9Z" /><path d="M8.5 7c2 2 1 4.5 3.5 6.5s1.5 3.5 3.5 4.5" /></svg>
+        </span>
+        Seduh
       </a>
-      <span class="text-xs font-semibold text-muted">Catat Seduhan</span>
-      <span class="w-10" aria-hidden="true"></span>
-    </header>
 
-    <main class="px-5">
-      <div class="rounded-2xl border border-line bg-paper p-4 shadow-card">
-        <p class="text-[10px] font-semibold uppercase tracking-wider text-muted">Resep</p>
-        <p class="mt-0.5 text-sm font-semibold">V60 Gayo Honey</p>
-        <div class="mt-2 flex flex-wrap gap-1.5 text-[11px] text-muted">
-          <span class="rounded-full bg-sand px-2 py-0.5 font-medium text-espresso">15 g</span>
-          <span class="rounded-full bg-sand px-2 py-0.5 font-medium text-espresso">240 g air</span>
-          <span class="rounded-full bg-sand px-2 py-0.5 font-medium text-espresso">92°C</span>
+      <nav aria-label="Navigasi utama desktop" class="mt-10 space-y-1">
+        <a href="home.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-sand/60 hover:text-espresso">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" /></svg>
+          Beranda
+        </a>
+        <a href="recipes.html" aria-current="page" class="flex items-center gap-3 rounded-xl bg-sand px-3 py-2.5 text-sm font-semibold text-espresso">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z" /><path d="M5 17a2 2 0 0 1 2-2h11" /></svg>
+          Resep
+        </a>
+        <a href="beans.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-sand/60 hover:text-espresso">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+          Biji &amp; Grinder
+        </a>
+      </nav>
+
+      <div class="mt-auto rounded-2xl border border-line bg-cream p-4">
+        <p class="flex items-center gap-2 text-xs font-semibold">
+          <span class="h-1.5 w-1.5 rounded-full bg-sage" aria-hidden="true"></span>
+          Siap offline
+        </p>
+        <p class="mt-1.5 text-[11px] leading-relaxed text-muted">Resep tersimpan &amp; panduan pour tetap jalan tanpa koneksi.</p>
+      </div>
+    </aside>
+
+    <div class="relative min-h-dvh w-full min-w-0 overflow-hidden bg-cream pb-32 lg:pb-12">
+
+      <!-- Header mobile -->
+      <header class="sticky top-0 z-20 flex items-center justify-between bg-cream/90 px-5 py-4 backdrop-blur-md lg:hidden">
+        <a href="recipe-detail.html" aria-label="Tutup dan kembali" class="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-paper text-espresso transition hover:border-caramel/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-5 w-5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </a>
+        <span class="text-xs font-semibold text-muted">Catat Seduhan</span>
+        <span class="w-10" aria-hidden="true"></span>
+      </header>
+
+      <div class="mx-auto w-full max-w-[430px] px-5 pt-2 lg:max-w-5xl lg:px-10 lg:pt-10">
+
+        <div class="hidden items-end justify-between lg:flex">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Log</p>
+            <h1 class="mt-1 font-display text-[40px] font-semibold leading-none">Catat Seduhan</h1>
+          </div>
+          <button type="submit" form="log-form" class="inline-flex h-11 items-center rounded-full bg-espresso px-5 text-sm font-semibold text-cream transition hover:bg-espresso-700">Simpan seduhan</button>
         </div>
+
+        <main class="mt-2 lg:mt-8 lg:grid lg:grid-cols-5 lg:gap-8">
+          <!-- Ringkasan resep -->
+          <div class="lg:col-span-2">
+            <div class="rounded-2xl border border-line bg-paper p-4 shadow-card lg:p-5">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-muted">Resep</p>
+              <p class="mt-0.5 text-sm font-semibold lg:text-lg">V60 Gayo Honey</p>
+              <div class="mt-2 flex flex-wrap gap-1.5 text-[11px] text-muted">
+                <span class="rounded-full bg-sand px-2 py-0.5 font-medium text-espresso">15 g</span>
+                <span class="rounded-full bg-sand px-2 py-0.5 font-medium text-espresso">240 g air</span>
+                <span class="rounded-full bg-sand px-2 py-0.5 font-medium text-espresso">92°C</span>
+              </div>
+            </div>
+            <div class="mt-3 hidden rounded-2xl border border-line bg-paper p-4 lg:block">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-muted">Target waktu</p>
+              <p class="mt-1 font-display text-2xl font-semibold tabular-nums">± 03:00</p>
+              <p class="mt-1 text-[11px] leading-relaxed text-muted">Timer memakai timbangan sendiri. Isi total waktu selesai aktual di form.</p>
+            </div>
+          </div>
+
+          <form id="log-form" class="mt-5 space-y-5 lg:col-span-3 lg:mt-0" action="#" method="post">
+            <!-- Biji -->
+            <div>
+              <label for="biji" class="text-xs font-semibold uppercase tracking-wider text-muted">Biji kopi</label>
+              <select id="biji" class="mt-1.5 h-12 w-full appearance-none rounded-2xl border border-line bg-paper px-4 text-sm font-medium focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20">
+                <option>Gayo Honey · sisa 120 g</option>
+                <option>Toraja Washed · sisa 45 g</option>
+              </select>
+              <p class="mt-1.5 text-[11px] text-muted">Stok akan berkurang 15 g setelah disimpan.</p>
+            </div>
+
+            <!-- Waktu aktual -->
+            <div>
+              <label for="waktu" class="text-xs font-semibold uppercase tracking-wider text-muted">Total waktu selesai</label>
+              <div class="mt-1.5 flex items-center gap-2">
+                <input id="waktu" type="number" min="0" max="10" value="3" inputmode="numeric" aria-label="Menit" class="h-12 w-20 rounded-2xl border border-line bg-paper px-4 text-center font-display text-xl font-semibold tabular-nums focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20" />
+                <span class="text-sm text-muted">menit</span>
+                <input id="waktu-detik" type="number" min="0" max="59" value="5" inputmode="numeric" aria-label="Detik" class="h-12 w-20 rounded-2xl border border-line bg-paper px-4 text-center font-display text-xl font-semibold tabular-nums focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20" />
+                <span class="text-sm text-muted">detik</span>
+              </div>
+            </div>
+
+            <!-- Rating -->
+            <fieldset>
+              <legend class="text-xs font-semibold uppercase tracking-wider text-muted">Rating</legend>
+              <div class="mt-2 flex items-center gap-2" role="radiogroup" aria-label="Rating 1 sampai 5 bintang">
+                <button type="button" role="radio" aria-checked="true" aria-label="1 bintang" class="text-caramel"><svg viewBox="0 0 24 24" fill="currentColor" class="h-9 w-9"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" /></svg></button>
+                <button type="button" role="radio" aria-checked="true" aria-label="2 bintang" class="text-caramel"><svg viewBox="0 0 24 24" fill="currentColor" class="h-9 w-9"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" /></svg></button>
+                <button type="button" role="radio" aria-checked="true" aria-label="3 bintang" class="text-caramel"><svg viewBox="0 0 24 24" fill="currentColor" class="h-9 w-9"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" /></svg></button>
+                <button type="button" role="radio" aria-checked="true" aria-label="4 bintang" class="text-caramel"><svg viewBox="0 0 24 24" fill="currentColor" class="h-9 w-9"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" /></svg></button>
+                <button type="button" role="radio" aria-checked="false" aria-label="5 bintang" class="text-line"><svg viewBox="0 0 24 24" fill="currentColor" class="h-9 w-9"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" /></svg></button>
+                <span class="ml-1 text-sm font-semibold text-muted">4/5</span>
+              </div>
+            </fieldset>
+
+            <!-- Taste balance -->
+            <fieldset>
+              <legend class="text-xs font-semibold uppercase tracking-wider text-muted">Keseimbangan rasa</legend>
+              <div class="mt-2 rounded-2xl border border-line bg-paper p-4 shadow-card">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-muted">
+                  <span>Terlalu asam</span>
+                  <span class="rounded-full bg-sage-soft px-2.5 py-1 text-sage">Seimbang</span>
+                  <span>Terlalu pahit</span>
+                </div>
+                <input type="range" min="-2" max="2" step="1" value="0" aria-label="Keseimbangan rasa dari terlalu asam ke terlalu pahit" class="range mt-3" />
+                <div class="mt-2 flex justify-between px-0.5 text-[9px] font-semibold text-muted/70" aria-hidden="true">
+                  <span>-2</span><span>-1</span><span>0</span><span>+1</span><span>+2</span>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Notes -->
+            <div>
+              <label for="catatan" class="text-xs font-semibold uppercase tracking-wider text-muted">Catatan &amp; rencana berikutnya</label>
+              <textarea id="catatan" rows="3" placeholder="Manis, body tebal. Coba grind 25 klik besok." class="mt-1.5 w-full resize-none rounded-2xl border border-line bg-paper p-4 text-sm leading-relaxed placeholder:text-muted/60 focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20"></textarea>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <button type="button" class="rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] font-medium text-muted transition hover:border-caramel/60 hover:text-espresso">Lebih manis</button>
+                <button type="button" class="rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] font-medium text-muted transition hover:border-caramel/60 hover:text-espresso">Tambah 1 klik</button>
+                <button type="button" class="rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] font-medium text-muted transition hover:border-caramel/60 hover:text-espresso">Suhu +2°C</button>
+              </div>
+            </div>
+          </form>
+        </main>
       </div>
 
-      <form class="mt-5 space-y-5" action="#" method="post">
-        <!-- Biji -->
-        <div>
-          <label for="biji" class="text-xs font-semibold uppercase tracking-wider text-muted">Biji kopi</label>
-          <select id="biji" class="mt-1.5 h-12 w-full appearance-none rounded-2xl border border-line bg-paper px-4 text-sm font-medium focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20">
-            <option>Gayo Honey · sisa 120 g</option>
-            <option>Toraja Washed · sisa 45 g</option>
-          </select>
-          <p class="mt-1.5 text-[11px] text-muted">Stok akan berkurang 15 g setelah disimpan.</p>
-        </div>
-
-        <!-- Waktu aktual -->
-        <div>
-          <label for="waktu" class="text-xs font-semibold uppercase tracking-wider text-muted">Total waktu selesai</label>
-          <div class="mt-1.5 flex items-center gap-2">
-            <input id="waktu-menit" type="number" min="0" max="10" value="3" inputmode="numeric" aria-label="Menit" class="h-12 w-20 rounded-2xl border border-line bg-paper px-4 text-center font-display text-xl font-semibold tabular-nums focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20" />
-            <span class="text-sm text-muted">menit</span>
-            <input id="waktu-detik" type="number" min="0" max="59" value="5" inputmode="numeric" aria-label="Detik" class="h-12 w-20 rounded-2xl border border-line bg-paper px-4 text-center font-display text-xl font-semibold tabular-nums focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20" />
-            <span class="text-sm text-muted">detik</span>
-          </div>
-        </div>
-
-        <!-- Rating -->
-        <fieldset>
-          <legend class="text-xs font-semibold uppercase tracking-wider text-muted">Rating</legend>
-          <div class="mt-2 flex items-center gap-2" role="radiogroup" aria-label="Rating 1 sampai 5 bintang">
-            <button type="button" role="radio" aria-checked="true" aria-label="1 bintang" class="text-caramel"><svg viewBox="0 0 24 24" fill="currentColor" class="h-9 w-9"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" /></svg></button>
-            <button type="button" role="radio" aria-checked="true" aria-label="2 bintang" class="text-caramel"><svg viewBox="0 0 24 24" fill="currentColor" class="h-9 w-9"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" /></svg></button>
-            <button type="button" role="radio" aria-checked="true" aria-label="3 bintang" class="text-caramel"><svg viewBox="0 0 24 24" fill="currentColor" class="h-9 w-9"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" /></svg></button>
-            <button type="button" role="radio" aria-checked="true" aria-label="4 bintang" class="text-caramel"><svg viewBox="0 0 24 24" fill="currentColor" class="h-9 w-9"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" /></svg></button>
-            <button type="button" role="radio" aria-checked="false" aria-label="5 bintang" class="text-line"><svg viewBox="0 0 24 24" fill="currentColor" class="h-9 w-9"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" /></svg></button>
-            <span class="ml-1 text-sm font-semibold text-muted">4/5</span>
-          </div>
-        </fieldset>
-
-        <!-- Taste balance -->
-        <fieldset>
-          <legend class="text-xs font-semibold uppercase tracking-wider text-muted">Keseimbangan rasa</legend>
-          <div class="mt-2 rounded-2xl border border-line bg-paper p-4 shadow-card">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-muted">
-              <span>Terlalu asam</span>
-              <span class="rounded-full bg-sage-soft px-2.5 py-1 text-sage">Seimbang</span>
-              <span>Terlalu pahit</span>
-            </div>
-            <input type="range" min="-2" max="2" step="1" value="0" aria-label="Keseimbangan rasa dari terlalu asam ke terlalu pahit" class="range mt-3" />
-            <div class="mt-2 flex justify-between px-0.5 text-[9px] font-semibold text-muted/70" aria-hidden="true">
-              <span>-2</span><span>-1</span><span>0</span><span>+1</span><span>+2</span>
-            </div>
-          </div>
-        </fieldset>
-
-        <!-- Notes -->
-        <div>
-          <label for="catatan" class="text-xs font-semibold uppercase tracking-wider text-muted">Catatan & rencana berikutnya</label>
-          <textarea id="catatan" rows="3" placeholder="Manis, body tebal. Coba grind 25 klik besok." class="mt-1.5 w-full resize-none rounded-2xl border border-line bg-paper p-4 text-sm leading-relaxed placeholder:text-muted/60 focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/20"></textarea>
-          <div class="mt-2 flex flex-wrap gap-1.5">
-            <button type="button" class="rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] font-medium text-muted transition hover:border-caramel/60 hover:text-espresso">Lebih manis</button>
-            <button type="button" class="rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] font-medium text-muted transition hover:border-caramel/60 hover:text-espresso">Tambah 1 klik</button>
-            <button type="button" class="rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] font-medium text-muted transition hover:border-caramel/60 hover:text-espresso">Suhu +2°C</button>
-          </div>
-        </div>
-      </form>
-    </main>
-
-    <div class="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[430px] border-t border-line/80 bg-cream/95 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md">
-      <button type="submit" class="flex h-14 w-full items-center justify-center rounded-full bg-espresso px-5 text-sm font-semibold text-cream shadow-card transition hover:bg-espresso-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">
-        Simpan seduhan
-      </button>
+      <!-- Sticky action mobile -->
+      <div class="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[430px] border-t border-line/80 bg-cream/95 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md lg:hidden">
+        <button type="submit" form="log-form" class="flex h-14 w-full items-center justify-center rounded-full bg-espresso px-5 text-sm font-semibold text-cream shadow-card transition hover:bg-espresso-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">
+          Simpan seduhan
+        </button>
+      </div>
     </div>
   </div>
 </body>

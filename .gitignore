@@ -29,3 +29,7 @@ dist-ssr
 
 # local bun cache
 .bun
+
+# wrangler secrets (local)
+.dev.vars
+.dev.vars.*

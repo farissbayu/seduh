@@ -180,7 +180,7 @@
     <section aria-labelledby="screens" class="mt-12">
       <div class="flex flex-wrap items-end justify-between gap-2">
         <h2 id="screens" class="font-display text-2xl font-semibold">4. Layar</h2>
-        <p class="text-xs text-muted">Klik kartu untuk membuka HTML terpisah · semua static, Tailwind CDN.</p>
+        <p class="text-xs text-muted">Klik kartu untuk membuka HTML terpisah · responsif: desktop (sidebar + grid) → mobile (nav bawah 430px).</p>
       </div>
 
       <div class="mt-4 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -193,7 +193,7 @@
             <span class="text-xs text-muted group-hover:text-caramel-700">Buka →</span>
           </div>
           <p class="mt-1 text-xs leading-relaxed text-muted">Ringkasan seduhan pagi, stok kopi, 5 log terakhir, status offline.</p>
-          <iframe src="screens/home.html" title="Pratinjau Beranda" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" loading="lazy"></iframe>
+          <iframe src="screens/home.html" title="Pratinjau Beranda" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" data-desktop loading="lazy"></iframe>
         </a>
 
         <a href="screens/recipes.html" class="group rounded-[24px] border border-line bg-paper p-4 shadow-card transition hover:-translate-y-0.5 hover:border-caramel/60">
@@ -205,7 +205,7 @@
             <span class="text-xs text-muted group-hover:text-caramel-700">Buka →</span>
           </div>
           <p class="mt-1 text-xs leading-relaxed text-muted">Daftar resep, toggle Hot/Ice/Semua, pencarian, kartu featured.</p>
-          <iframe src="screens/recipes.html" title="Pratinjau Resep" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" loading="lazy"></iframe>
+          <iframe src="screens/recipes.html" title="Pratinjau Resep" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" data-desktop loading="lazy"></iframe>
         </a>
 
         <a href="screens/recipe-detail.html" class="group rounded-[24px] border border-line bg-paper p-4 shadow-card transition hover:-translate-y-0.5 hover:border-caramel/60">
@@ -217,7 +217,7 @@
             <span class="text-xs text-muted group-hover:text-caramel-700">Buka →</span>
           </div>
           <p class="mt-1 text-xs leading-relaxed text-muted">Auto-scale, parameter grind, panduan pour 4 step tanpa timer, CTA log.</p>
-          <iframe src="screens/recipe-detail.html" title="Pratinjau Detail Resep" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" loading="lazy"></iframe>
+          <iframe src="screens/recipe-detail.html" title="Pratinjau Detail Resep" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" data-desktop loading="lazy"></iframe>
         </a>
 
         <a href="screens/recipe-new.html" class="group rounded-[24px] border border-line bg-paper p-4 shadow-card transition hover:-translate-y-0.5 hover:border-caramel/60">
@@ -229,7 +229,7 @@
             <span class="text-xs text-muted group-hover:text-caramel-700">Buka →</span>
           </div>
           <p class="mt-1 text-xs leading-relaxed text-muted">Form mode seduh, dosis, dual grind (label + setelan), editor step pour.</p>
-          <iframe src="screens/recipe-new.html" title="Pratinjau Buat Resep" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" loading="lazy"></iframe>
+          <iframe src="screens/recipe-new.html" title="Pratinjau Buat Resep" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" data-desktop loading="lazy"></iframe>
         </a>
 
         <a href="screens/beans.html" class="group rounded-[24px] border border-line bg-paper p-4 shadow-card transition hover:-translate-y-0.5 hover:border-caramel/60">
@@ -241,7 +241,7 @@
             <span class="text-xs text-muted group-hover:text-caramel-700">Buka →</span>
           </div>
           <p class="mt-1 text-xs leading-relaxed text-muted">Inventori biji (H+X, sisa gram, status) dan daftar grinder utama.</p>
-          <iframe src="screens/beans.html" title="Pratinjau Biji dan Grinder" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" loading="lazy"></iframe>
+          <iframe src="screens/beans.html" title="Pratinjau Biji dan Grinder" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" data-desktop loading="lazy"></iframe>
         </a>
 
         <a href="screens/brew-log.html" class="group rounded-[24px] border border-line bg-paper p-4 shadow-card transition hover:-translate-y-0.5 hover:border-caramel/60">
@@ -253,7 +253,7 @@
             <span class="text-xs text-muted group-hover:text-caramel-700">Buka →</span>
           </div>
           <p class="mt-1 text-xs leading-relaxed text-muted">Waktu aktual, rating bintang, slider rasa asam↔pahit, catatan &amp; stok berkurang.</p>
-          <iframe src="screens/brew-log.html" title="Pratinjau Catat Seduhan" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" loading="lazy"></iframe>
+          <iframe src="screens/brew-log.html" title="Pratinjau Catat Seduhan" class="pointer-events-none mt-3 h-72 w-full rounded-2xl border border-line bg-cream" data-desktop loading="lazy"></iframe>
         </a>
       </div>
     </section>
@@ -273,7 +273,7 @@
         <h2 class="font-display text-xl font-semibold">6. Aturan Desain</h2>
         <ul class="mt-3 space-y-2 text-sm text-muted">
           <li><span class="font-semibold text-espresso">Tanpa timer:</span> tidak ada kontrol Start/Pause/Reset, beep, atau haptic. Waktu hanya referensi statis.</li>
-          <li><span class="font-semibold text-espresso">Mobile-first:</span> viewport 430px, nav bawah 3 tab, aksi utama sticky di bawah.</li>
+          <li><span class="font-semibold text-espresso">Responsif:</span> desktop ≥1024px pakai sidebar + grid multi-kolom; mobile &lt;1024px jadi 430px dengan nav bawah 3 tab dan aksi sticky di bawah.</li>
           <li><span class="font-semibold text-espresso">Offline-first:</span> badge “Tersimpan offline”, tidak ada loading spinner penuh layar.</li>
           <li><span class="font-semibold text-espresso">Kontras tinggi:</span> angka target air berukuran besar (display 20–30px), tombol ≥ 48px.</li>
           <li><span class="font-semibold text-espresso">Anonymous local-first:</span> tanpa layar login; user ID ULID dibuat di localStorage oleh aplikasi.</li>

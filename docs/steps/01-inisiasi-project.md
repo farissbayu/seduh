@@ -58,6 +58,7 @@ bun add -d @tanstack/router-plugin @tailwindcss/vite tailwindcss typescript @typ
 
 - shadcn/ui: inisialisasi setelah alias `@` & Tailwind jalan (`bunx shadcn@latest init`), minimal komponen dasar (button, input, dll.) ditambah sesuai kebutuhan step UI.
 - `vite-plugin-pwa` **jangan** dipasang di sini — masuk step 06.
+- Dependensi yang sudah terpasang dari keputusan arsitektur (01b): `drizzle-orm` (+ `drizzle-kit` dev), `@tanstack/react-query`, `zustand` — wiring-nya masuk step sesuai kebutuhan (DB di 02, Query client di UI pertama).
 - `@hono/zod-openapi` + `@hono/swagger-ui` = padanan **Scramble** di Hono: dokumen OpenAPI digenerate dari definisi route + skema zod, jadi setiap endpoint baru otomatis terdokumentasi. Cek versi zod yang terpasang dan sesuaikan import (`zod` vs `zod/v4`) dengan versi `@hono/zod-openapi`.
 - `concurrently` hanya untuk script `dev` (satu perintah menjalankan API + web).
 
@@ -76,7 +77,7 @@ bun add -d @tanstack/router-plugin @tailwindcss/vite tailwindcss typescript @typ
 `vite.config.ts`:
 
 - plugin `@tailwindcss/vite` dan `tanstackRouter({ target: 'react', autoCodeSplitting: true })` dengan `routesDirectory: 'src/routes'`, `generatedRouteTree: 'src/routeTree.gen.ts'`.
-- `server.proxy: { '/api': 'http://127.0.0.1:8787' }`.
+- `server: { port: 5274, strictPort: true, proxy: { '/api': 'http://127.0.0.1:8787' } }` (port 5274 dipakai agar tidak bentrok dengan dev server lain; ganti bila perlu dan update dokumen + `APP_URL`).
 - `build.outDir: 'dist'`.
 
 `src/index.css`: `@import "tailwindcss";` + token warna dasar (warm espresso & cream) secukupnya.
@@ -134,19 +135,20 @@ Konvensi: semua endpoint berikutnya ditulis lewat `createRoute` + `app.openapi(.
     "dev:api": "wrangler dev",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
+    "lint": "oxlint",
     "deploy": "bun run build && wrangler deploy"
   }
 }
 ```
 
-Dev lokal cukup **satu perintah**: `bun run dev` → API di 8787 + web di 5173. `kill`/Ctrl+C menghentikan keduanya (`-k`). Tetap simpan `dev:api`/`dev:web` untuk debugging satu sisi.
+Dev lokal cukup **satu perintah**: `bun run dev` → API di 8787 + web di 5274. `kill`/Ctrl+C menghentikan keduanya (`-k`). Tetap simpan `dev:api`/`dev:web` untuk debugging satu sisi.
 
 ## Verifikasi
 
-1. `bun run dev` → API (8787) dan web (5173) jalan bersamaan dari satu perintah; Ctrl+C mematikan keduanya.
+1. `bun run dev` → API (8787) dan web (5274) jalan bersamaan dari satu perintah; Ctrl+C mematikan keduanya.
 2. `curl http://127.0.0.1:8787/api/openapi.json` mengembalikan dokumen OpenAPI berisi path `/api/health`; buka `http://127.0.0.1:8787/api/docs` menampilkan Swagger UI.
-3. `bun run dev:web` → buka `http://localhost:5173`, halaman "Seduh" tampil.
-4. `curl http://localhost:5173/api/health` (lewat proxy Vite) juga `{"ok":true}`.
+3. `bun run dev:web` → buka `http://localhost:5274`, halaman "Seduh" tampil.
+4. `curl http://localhost:5274/api/health` (lewat proxy Vite) juga `{"ok":true}`.
 5. `bun run typecheck` dan `bun run build` sukses tanpa error.
 6. `bunx wrangler dev --test-scheduled` tidak diperlukan; deploy belum dilakukan di step ini.
 
@@ -154,13 +156,15 @@ Dev lokal cukup **satu perintah**: `bun run dev` → API di 8787 + web di 5173. 
 
 - [x] `bun run dev` satu perintah menjalankan API + web
 - [x] `shared/` bisa di-import dari `src/` dan `worker/` via `@shared/*` (typecheck lolos)
-- [x] `/api/health` OK langsung (8787) dan via proxy (5173)
+- [x] `/api/health` OK langsung (8787) dan via proxy (5274)
 - [x] `/api/openapi.json` + Swagger UI `/api/docs` jalan; `/api/*` dikecualikan dari SPA fallback
 - [x] routing file-based TanStack Router berfungsi (`/` render)
 - [x] `bun run build` menghasilkan `dist/`
+- [x] `bun run lint` (oxlint) jalan, 0 error
+- [x] README & favicon bukan boilerplate template, `.dev.vars` masuk `.gitignore`
 - [x] tidak ada binding D1/R2/auth/fitur produk yang ditambahkan lebih awal
 
 ## Di luar scope step ini
 
-- Migrasi D1, ULID, auth `X-User-Id` (step 02–03)
+- Migrasi D1, ULID, auth Google + session (step 02–03)
 - Fitur resep, PWA, R2, deploy produksi (step 04–10)

@@ -8,7 +8,7 @@ Referensi riset:
 - Bulletproof React (struktur proyek) — <https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md> : feature-based, unidirectional (shared → features → app), tanpa barrel file, tanpa cross-feature import.
 - Cloudflare D1 — <https://developers.cloudflare.com/d1/best-practices/query-d1/> : tidak ada transaksi interaktif `BEGIN/COMMIT`; pakai `batch()` untuk multi-write, dan `UPDATE ... WHERE ... RETURNING` untuk decrement stok atomik.
 
-Keputusan yang sudah mengikat: [`decisions.md`](../decisions.md) (satu Worker, auth `X-User-Id`, ULID di server, offline read-cache, tanpa timer).
+Keputusan yang sudah mengikat: [`decisions.md`](../decisions.md) (satu Worker, auth Google GIS + session cookie sendiri, ULID di server, offline read-cache, tanpa timer).
 
 ---
 
@@ -69,13 +69,16 @@ seduh/
 │  ├─ env.ts                      # type Bindings { DB, BUCKET } & Variables { userId }
 │  ├─ tsconfig.json
 │  ├─ middleware/
-│  │  └─ user.ts                  # X-User-Id → validasi ULID, upsert users, c.set('userId')
+│  │  └─ session.ts               # cookie seduh_session → hash → lookup sessions → c.set('userId')
 │  ├─ db/
 │  │  └─ schema.ts               # tabel Drizzle (step 02)
 │  ├─ lib/
 │  │  ├─ db.ts                    # drizzle(c.env.DB) + helper kecil
 │  │  └─ http.ts                  # helper error response konsisten
 │  └─ features/
+│     ├─ auth/
+│     │  ├─ routes.ts             # POST /api/auth/google, POST /api/auth/logout, GET /api/auth/me
+│     │  └─ service.ts            # verifikasi id_token (worker/lib/google.ts), upsert user, sesi
 │     ├─ recipes/
 │     │  ├─ routes.ts             # createRoute + app.openapi, path /api/recipes*
 │     │  └─ service.ts            # query Drizzle + logika resep, steps, duplicate
@@ -102,15 +105,15 @@ seduh/
 │  │  └─ beans.tsx                # /beans → features/beans
 │  ├─ components/                 # komponen generik lintas fitur
 │  │  ├─ ui/                      # primitif shadcn (button, input, ...)
-│  │  └─ layout/                  # AppShell, BottomNav, PageHeader
+│  │  └─ layout/                  # AppShell (sidebar lg + bottom nav mobile), PageHeader
 │  ├─ lib/
-│  │  ├─ api.ts                   # fetch wrapper: base '/api', header X-User-Id, parse JSON, error
+│  │  ├─ api.ts                   # fetch wrapper: base '/api', credentials: 'include', parse JSON, error
 │  │  ├─ query-client.ts          # instance QueryClient TanStack Query
-│  │  ├─ user-id.ts               # ambil/buat ULID user di localStorage
 │  │  └─ utils.ts                 # cn() dari shadcn
 │  ├─ stores/                     # Zustand store global (mis. UI/offline state)
 │  ├─ hooks/                      # hook generik (mis. useLocalStorage) bila perlu
 │  └─ features/
+│     ├─ auth/                    # komponen tombol Google (GIS), api login/logout/me, hooks sesi
 │     ├─ recipes/
 │     │  ├─ api.ts                # fungsi fetch khusus resep (list/get/create/update/duplicate)
 │     │  ├─ components/           # RecipeCard, RecipeForm, StepList, AutoScale, PourGuide
@@ -161,20 +164,20 @@ Aturan:
   ```
 
   Semua `OpenAPIHono` fitur memakai tipe env ini agar `c.env.DB` dan `c.get('userId')` bertipe.
-- Auth middleware (`worker/middleware/user.ts`): baca `X-User-Id`, validasi format ULID (26 char Crockford, dari `shared/ulid.ts`), `INSERT OR IGNORE` ke `users`, `c.set('userId', id)`; tidak valid → 401 `{ error: { code: 'INVALID_USER_ID' } }`. Dipasang di app utama untuk `/api/*` kecuali `/api/health`, `/api/openapi.json`, `/api/docs`.
+- Auth (Google GIS + session sendiri, lihat `decisions.md` §1): `POST /api/auth/google` menerima `{ idToken }`, verifikasi ke JWKS Google (`worker/lib/google.ts`: fetch + cache JWKS, cek signature/`iss`/`aud`/`exp`), upsert `users` by `google_sub`, buat baris `sessions` (token acak 32 byte; simpan SHA-256 `token_hash` + `expires_at`), set cookie `seduh_session` (`HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age`). `POST /api/auth/logout` hapus sesi + cookie. Middleware `worker/middleware/session.ts` baca cookie → hash → lookup sesi belum expired → `c.set('userId', ...)`; tidak ada → 401 `{ error: { code: 'UNAUTHENTICATED' } }`. Dipasang di `/api/*` kecuali `/api/health`, `/api/openapi.json`, `/api/docs`, `/api/auth/*`. Tanpa auth library (tanpa Better Auth); Web Crypto native cukup (fallback `jose` bila verifikasi JWT terasa terlalu manual).
 - Bentuk error konsisten: `{ error: { code: string, message: string } }`. Kolom DB `snake_case`; respons API `camelCase` (map di service atau helper `worker/lib/db.ts`).
-- Query D1 selalu disiapkan (`prepare` + `bind`), tidak pernah interpolasi string input.
+- Query ditulis lewat Drizzle (`db.select()...`) di service; parameter di-bind otomatis oleh Drizzle. SQL mentah (`sql\`...\``) hanya untuk kasus atomik/kompleks yang tidak nyaman di query builder, dan tetap pakai placeholder — jangan interpolasi string input.
 - `shared/schemas/` menyimpan skema zod per resource; `worker/features/<x>/routes.ts` memakainya, `src/features/<x>/api.ts` mengambil tipe `z.infer`-nya untuk response.
 
 ## 5. Konvensi frontend (React + TanStack Router)
 
 - **Data fetching / server state:** **TanStack Query** — `QueryClientProvider` dipasang di `src/main.tsx` (query client di `src/lib/query-client.ts`). Setiap fitur mengekspor hook query/mutation di `features/<x>/hooks/` (mis. `useRecipes()`, `useCreateRecipe()`). Loader TanStack Router boleh memanggil `queryClient.ensureQueryData(...)` untuk prefetch, bukan fetch manual terpisah. Setelah mutasi → `queryClient.invalidateQueries({ queryKey: [...] })`. Key query konsisten: `['recipes']`, `['recipes', id]`, `['beans']`, dst.
 - **Global state:** **Zustand** (`src/stores/*.ts`) untuk state global UI lintas fitur (mis. preferensi filter, status offline/draft, toast) — bukan untuk server state (server state tetap di TanStack Query). Satu store per domain kecil, pakai selector (`useStore(s => s.field)`) agar tidak re-render berlebihan. State lokal komponen tetap `useState`.
-- **HTTP client:** `src/lib/api.ts` — satu fungsi `apiFetch<T>(path, init)` yang: menambahkan header `X-User-Id` dari `src/lib/user-id.ts`, parse JSON, melempar error terstruktur. Semua fungsi `features/<x>/api.ts` memakainya. Tidak ada `fetch` mentah di komponen.
-- **User ID:** `src/lib/user-id.ts` — `getUserId()` membaca `localStorage['seduh:user-id']`, membuat ULID baru bila belum ada. Dipanggil lazy di `apiFetch` (bukan saat modul load, agar aman SSR/test).
+- **HTTP client:** `src/lib/api.ts` — satu fungsi `apiFetch<T>(path, init)` yang: `credentials: 'include'` (cookie sesi), parse JSON, melempar error terstruktur (402/401 memicu state logout di store auth). Semua fungsi `features/<x>/api.ts` memakainya. Tidak ada `fetch` mentah di komponen.
+- **Auth frontend:** `src/features/auth/` — load script GIS (`accounts.google.com/gsi/client`), render tombol Google (`renderButton`), callback `credential` → `POST /api/auth/google { idToken }` → invalidate query sesi. `GET /api/auth/me` mengembalikan user aktif (null/401 bila belum login); route app menampilkan layar login bila 401 (kecuali route publik).
 - **Komponen:** primitif lintas aplikasi di `src/components/ui` (shadcn), layout di `src/components/layout`; komponen khusus fitur di `src/features/<x>/components`. Jangan menaruh logika fetch di komponen presentasional — lempar ke `api.ts`/hook.
 - **Logika murni** (auto-scale, perhitungan rasio, `H+X`, format angka) di `src/features/<x>/lib/` sebagai fungsi tanpa React; bisa dites cepat.
-- **State ringkas:** server state = TanStack Query; global UI state = Zustand; state lokal = `useState`; preferensi kecil (user id) di `localStorage`.
+- **State ringkas:** server state = TanStack Query; global UI state = Zustand (mis. `useAuthStore` untuk user aktif / status login); state lokal = `useState`.
 - **Styling:** token dari step 01a (`bg-cream`, `text-espresso`, `font-display`, `shadow-card`, dst.) — tidak ada hex ad-hoc di TSX kecuali benar-benar belum ada tokennya (lalu tambahkan tokennya).
 - **Aksesibilitas:** tombol aksi ≥ 48px (`h-12`), status selalu warna + teks, `aria-label` pada tombol ikon.
 
@@ -195,9 +198,9 @@ Aturan:
 
 ## 8. Checklist kesiapan sebelum step 02
 
-- [ ] Setiap developer (dan agent) tahu: query Drizzle hanya di `worker/features/*/service.ts`
-- [ ] Semua tipe request/response dari `shared/schemas/*`
-- [ ] Tidak ada import `src/` di `worker/` dan sebaliknya selain `shared/`
-- [ ] Route TanStack Router tetap file tipis
-- [ ] Endpoint baru = `createRoute` + `app.openapi` (OpenAPI otomatis)
-- [ ] Stack terpasang: `drizzle-orm` + `drizzle-kit`, `@tanstack/react-query`, `zustand`
+- [x] Setiap developer (dan agent) tahu: query Drizzle hanya di `worker/features/*/service.ts` (modul auth boleh di `worker/features/auth/`)
+- [x] Semua tipe request/response dari `shared/schemas/*` (`shared/schemas/health.ts` sudah jadi contoh)
+- [x] Tidak ada import `src/` di `worker/` dan sebaliknya selain `shared/`
+- [x] Route TanStack Router tetap file tipis
+- [x] Endpoint baru = `createRoute` + `app.openapi` (OpenAPI otomatis)
+- [x] Stack terpasang: `drizzle-orm` + `drizzle-kit`, `@tanstack/react-query`, `zustand`

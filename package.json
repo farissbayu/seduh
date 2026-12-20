@@ -9,6 +9,7 @@
     "dev:api": "wrangler dev",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
+    "lint": "oxlint",
     "deploy": "bun run build && wrangler deploy"
   },
   "dependencies": {

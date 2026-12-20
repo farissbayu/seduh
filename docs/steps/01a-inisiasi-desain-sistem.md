@@ -17,7 +17,7 @@ Jangan import file dari `design/`.
 
 ## Konsep tema
 
-"Warm espresso & cream", mobile-first, light-only (desain belum punya varian dark).
+"Warm espresso & cream", mobile-first + responsif desktop, light-only (desain belum punya varian dark).
 Brand token dipakai langsung di class Tailwind (`bg-cream`, `font-display`, `shadow-card`),
 variabel semantik shadcn (`--primary`, `--muted-foreground`, dst.) dipetakan ke token brand agar komponen shadcn ikut bertema.
 
@@ -65,7 +65,10 @@ Aturan status: **warna + kata** (tidak warna saja) — lihat `design/index.html`
 | shadow-card | `0 1px 2px rgba(43,27,18,.04), 0 8px 24px -16px rgba(43,27,18,.18)` | `shadow-card` |
 | shadow-frame | `0 0 60px rgba(43,27,18,.12)` | `shadow-frame` |
 
-Layout mobile-first: konten `max-w-[430px] mx-auto`, padding horizontal `px-5` (20px), bottom nav 3 tab, aksi utama sticky bawah dengan `pb-28` (112px), tinggi tombol minimum 48px (`h-12`).
+Layout responsif (lihat `design/screens/*.html` terbaru):
+- **Mobile (< `lg`)**: konten `max-w-[430px] mx-auto` `px-5`, bottom nav 3 tab fixed (`bg-cream/90 backdrop-blur`, safe-area padding), aksi utama sticky bawah dengan `pb-28` (112px).
+- **Desktop (`lg:`)**: sidebar kiri `w-64` `bg-paper` border kanan berisi brand + 3 nav + kartu status offline; konten `lg:max-w-6xl lg:px-10 lg:pt-10`, grid `lg:grid-cols-3` (konten utama `lg:col-span-2` + panel samping), mobile header & bottom nav `lg:hidden`.
+- Tinggi tombol minimum 48px (`h-12` di desain, `h-11` untuk tombol sekunder di desktop).
 Tidak ada kontrol timer — angka waktu di step hanya referensi statis.
 
 ## Langkah implementasi
