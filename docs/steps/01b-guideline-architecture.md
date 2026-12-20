@@ -37,9 +37,12 @@ Yang **tidak** dibuat (sampai ada bukti butuh):
 Aturan D1 yang wajib diikuti service (tetap berlaku meski pakai Drizzle):
 
 1. Multi-write yang harus konsisten (mis. `brew_logs` + kurangi `beans.remaining_weight_g`) → **`db.batch([...])`** dalam satu panggilan (Drizzle D1 mendukung `.batch()`), bukan berurutan dengan `await` terpisah.
-2. Cek-sebelum-tulis yang bisa race (decrement stok) → **`UPDATE beans SET remaining_weight_g = remaining_weight_g - ? WHERE id = ? AND user_id = ? AND remaining_weight_g >= ? RETURNING ...`**. Di Drizzle pakai `db.update(beans).set(...).where(...).returning()`; bila tidak perlu tipe, `db.run(sql\`...\`)` tetap boleh untuk query atomik. Hasil tidak ada → 409.
+2. Cek-sebelum-tulis yang bisa race (decrement stok) → **`UPDATE beans SET remaining_weight_g = remaining_weight_g - ? WHERE id_bean = ? AND user_id = ? AND remaining_weight_g >= ? RETURNING ...`**. Di Drizzle pakai `db.update(beans).set(...).where(...).returning()`; bila tidak perlu tipe, `db.run(sql\`...\`)` tetap boleh untuk query atomik. Hasil tidak ada → 409.
 3. Semua query wajib filter `userId` untuk tabel milik user (kecuali join dari parent yang sudah di-scope).
 4. `recipe_steps` diambil/ditulis lewat `db.batch()` (insert induk + anak).
+5. Semua query baca tabel ber-soft-delete wajib `isNull(tabel.deletedAt)`; DELETE endpoint = update `deletedAt`/`updatedAt`/`deletedBy`/`updatedBy`, bukan hapus baris. Hard delete hanya untuk `sessions` dan `recipe_steps` pengganti.
+6. Kolom aktor `createdBy`/`updatedBy`/`deletedBy` selalu diisi dari `userId` session di service (insert/update/soft delete/restore), bukan dari input client.
+7. Mutasi menulis ke `audit_logs` dalam `db.batch()` yang sama (helper `worker/features/audit`), dengan `before`/`after` sudah di-redact dari field sensitif (token, secret, id_token).
 
 > Drizzle dipilih karena kebiasaan developer & tipe kolom otomatis dari schema; SQL manual hanya dipakai untuk kasus atomik/kompleks yang tidak nyaman di query builder.
 
@@ -88,6 +91,11 @@ seduh/
 │     ├─ beans/
 │     │  ├─ routes.ts
 │     │  └─ service.ts
+│     ├─ files/                   # upload R2 + metadata polymorphic `files` (step 07)
+│     │  ├─ routes.ts
+│     │  └─ service.ts
+│     ├─ audit/
+│     │  └─ service.ts            # auditInsert helper (tanpa route di MVP)
 │     └─ logs/
 │        ├─ routes.ts
 │        └─ service.ts

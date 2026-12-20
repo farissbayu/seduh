@@ -19,6 +19,7 @@ Jangan mulai step berikutnya sebelum step aktif selesai & diverifikasi.
 - Semua primary key ULID, dibuat di server.
 - Offline-first tahap MVP: precache app shell + cache baca `GET /api/recipes*`; antrean tulis ditunda.
 - Semua endpoint API ditulis dengan `OpenAPIHono` + `createRoute` + skema zod sehingga terdokumentasi otomatis di `/api/openapi.json` dan Swagger UI `/api/docs`.
+- Data domain user memakai **soft delete** (`deleted_at`) + **audit trail** append-only (`audit_logs`) ditulis dalam batch yang sama dengan mutasi (lihat `decisions.md` §7 dan step 02).
 - Setiap step berakhir dengan verifikasi yang bisa dijalankan (typecheck/build/test/curl).
 
 ## Daftar Step
@@ -28,7 +29,7 @@ Jangan mulai step berikutnya sebelum step aktif selesai & diverifikasi.
 | [`01-inisiasi-project.md`](01-inisiasi-project.md) | Scaffold Bun + React/Vite + TanStack Router + Tailwind/shadcn + Hono + Wrangler; `shared/` di-import dua sisi; `bun run dev` satu perintah; OpenAPI docs (`@hono/zod-openapi` + Swagger UI) | Proyek bisa dijalankan (`vite` 5274 + `wrangler` 8787), `/api/health` OK, `/api/docs` tampil, build sukses | — |
 | [`01a-inisiasi-desain-sistem.md`](01a-inisiasi-desain-sistem.md) | Pindahkan token `design/` ke `src/index.css`: warna brand, font Fraunces + Plus Jakarta Sans (self-host), radius, shadow, pemetaan variabel semantik shadcn, tema light-only | Token Tailwind & variabel shadcn bertema espresso/cream, `/` tampil dengan font & warna desain | 01 |
 | [`01b-guideline-architecture.md`](01b-guideline-architecture.md) | Guideline arsitektur: keputusan tanpa repository pattern (route tipis → service berisi SQL → D1), struktur folder `shared/`, `worker/features/*`, `src/features/*`, arah dependency, konvensi Hono/React/D1 | Dokumen pedoman yang mengikat step 02–10 | 01 |
-| [`02-database-schema.md`](02-database-schema.md) | D1 binding + Drizzle (`drizzle-orm` + `drizzle-kit`): `wrangler.jsonc`, `drizzle.config.ts`, `worker/db/schema.ts`, `worker/lib/db.ts`, generate/apply migrasi via wrangler, helper ULID, seed lokal | Migrasi lokal jalan, tabel terbentuk, koneksi Drizzle bertipe | 01, 01b |
+| [`02-database-schema.md`](02-database-schema.md) | D1 binding + Drizzle (`drizzle-orm` + `drizzle-kit`): `wrangler.jsonc`, `drizzle.config.ts`, `worker/db/schema.ts` (9 tabel: users, sessions, grinders, beans, files, recipes, recipe_steps, brew_logs, audit_logs; media polimorfik di `files`; soft delete + timestamps + actionBy + check/unique), `worker/lib/db.ts`, generate/apply migrasi via wrangler, helper ULID | Migrasi lokal jalan, tabel terbentuk, koneksi Drizzle bertipe | 01, 01b |
 | `03-auth-google.md` | Google Sign-In: endpoint `POST /api/auth/google` (verifikasi `id_token` via JWKS Google, upsert `users`), tabel `sessions` + cookie `seduh_session`, middleware session, `POST /api/auth/logout`; frontend tombol GIS + `apiFetch` `credentials: include` | Login Google, sesi cookie, route protegée 401 tanpa sesi | 02 |
 | `04-recipe-api.md` | CRUD `/api/recipes` beserta `recipe_steps` + `POST /api/recipes/:id/duplicate` | Endpoint resep lengkap + test/curl contract | 03 |
 | `05-recipe-ui.md` | Halaman `/`, `/recipes`, `/recipes/$id`: list, filter hot/ice, auto-scale, form edit step, duplicate, panduan pour | Vertical slice Resep selesai di browser | 04 |
@@ -56,7 +57,7 @@ Jangan mulai step berikutnya sebelum step aktif selesai & diverifikasi.
 - [x] 01 — Inisiasi Project
 - [x] 01a — Inisiasi Desain Sistem
 - [ ] 01b — Guideline Arsitektur
-- [ ] 02 — Database Schema
+- [x] 02 — Database Schema
 - [ ] 03 — Auth Google OAuth
 - [ ] 04 — Recipe API
 - [ ] 05 — Recipe UI

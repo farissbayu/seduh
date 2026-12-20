@@ -35,11 +35,11 @@ Keputusan yang mengunci schema & arsitektur sebelum scaffold.
 - Satu Cloudflare Worker: Hono menangani `/api/*`; static assets (`dist/`) disajikan oleh Workers Assets dengan SPA fallback.
 - Local dev: `wrangler dev` (D1 + R2 lokal, miniflare) di port 8787 + Vite di 5274 dengan proxy `/api`.
 - Build: `bun run build` → `wrangler deploy` (menggunakan `wrangler.jsonc`).
-- R2 & beans/grinders/logs masuk slice berikutnya; schema sudah disiapkan.
+- R2 & beans/grinders/logs masuk slice berikutnya; schema sudah disiapkan (termasuk tabel `files` polymorphic untuk media).
 
 ## 5. Perbaikan schema dari PRD
 
-- `users` (Google): `id` ULID, `google_sub` unik NOT NULL, `email` NOT NULL unik, `name`, `avatar_url`, `created_at`. Tidak ada `email` nullable.
+- `users` (Google): `id_user` ULID, `google_sub` unik NOT NULL, `email` NOT NULL unik, `name`, timestamps + actors. Tidak ada `email` nullable; avatar (bila disimpan) lewat `files` (polymorphic), bukan kolom tabel.
 - Tabel `sessions`: `id` ULID, `user_id` FK cascade, `token_hash` unik NOT NULL, `expires_at` INTEGER NOT NULL, `created_at` INTEGER NOT NULL; index `user_id` + `token_hash`.
 - `setting_unit` CHECK: `click | rotation | dial | micron` (hapus inkonsistensi `rotation.click`).
 - Endpoint CRUD lengkap: `GET/POST /api/recipes`, `GET/PATCH/DELETE /api/recipes/:id`, `POST /api/recipes/:id/duplicate`.
@@ -49,5 +49,15 @@ Keputusan yang mengunci schema & arsitektur sebelum scaffold.
 ## 6. Urutan build
 
 1. **Vertical slice: Recipes** (tanpa timer).
-2. Grinders + Beans + R2 upload.
+2. Grinders + Beans + R2 upload (media lewat tabel `files`).
 3. Brew logs + pengurangan stok atomik (`UPDATE beans SET remaining_weight_g = MAX(0, remaining_weight_g - ?)`).
+
+## 7. Data lifecycle — soft delete + audit trail
+
+- **Soft delete** (`deleted_at` + `updated_at`) untuk data domain user: `users`, `grinders`, `beans`, `recipes`, `brew_logs`. Semua query baca wajib `deleted_at IS NULL` (kecuali histori yang memang menampilkan parent yang sudah dihapus).
+- **ActionBy** di semua tabel domain: `created_by`, `updated_by`, `deleted_by` (nullable TEXT FK `users.id_user` `ON DELETE SET NULL`), diisi dari `userId` session oleh service; `created_by` diisi saat insert (`users` = dirinya sendiri), `updated_by` setiap update/soft delete/restore, `deleted_by` saat soft delete (NULL saat restore).
+- **Hard delete**: `sessions` (logout/expired), `recipe_steps` (diganti total saat update resep, ikut parent).
+- **Audit trail**: tabel `audit_logs` append-only (`id`, `user_id` nullable FK `set null`, `action` `entity.verb`, `entity_type`, `entity_id`, `before`/`after` JSON, `metadata` JSON, `created_at`). Ditulis dalam `db.batch()` yang sama dengan mutasi; tidak menyimpan token/secret; tidak ada endpoint CRUD audit di MVP.
+- **FK `onDelete`**: histori memakai `set null` (brew_logs → recipe/bean/grinder; audit_logs → user); kepemilikan memakai `cascade` (data domain → user, sessions → user, recipe_steps → recipe).
+- **Media polymorphic**: satu tabel `files` (`id_file`, `entity_type`, `entity_id`, `kind`, `object_key` unik, `mime_type`, `size_bytes`, `width`, `height`, `sort_order`, timestamps + actors) untuk semua media (foto kemasan, avatar, brew card). Tabel pemilik (`beans`, `users`, ...) tidak punya kolom media. R2 object tidak ikut terhapus saat soft delete baris `files`.
+- **Purge/retensi** belum bagian MVP; dilakukan manual/terjadwal di luar request path bila perlu.
